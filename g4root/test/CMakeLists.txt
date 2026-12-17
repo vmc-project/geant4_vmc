@@ -12,4 +12,7 @@ set(CMAKE_MODULE_PATH
 
 add_subdirectory(OpNovice)
 
+add_executable(testG4RootNavigator testG4RootNavigator.cxx)
+target_link_libraries(testG4RootNavigator PRIVATE g4root)
+
 #add_custom_target(all DEPENDS OpNovice)

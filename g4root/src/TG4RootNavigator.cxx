@@ -301,6 +301,13 @@ G4VPhysicalVolume* TG4RootNavigator::SynchronizeHistory()
   /// Synchronize the current navigation history according the state of
   /// TGeoManager Do the minimum possible work in case states are already (or
   /// almost) in sync. Returns current physical volume
+  if (fNavigator->IsOutside()) {
+    // Geant4 creates touchables from this history. A null top volume tells
+    // transportation that the track has left the world and must be stopped.
+    fHistory.Reset();
+    fHistory.SetFirstEntry(nullptr);
+    return nullptr;
+  }
   Int_t depth = fHistory.GetDepth();
   Int_t geolevel = fNavigator->GetLevel();
   G4VPhysicalVolume *pvol, *pnewvol = 0;
@@ -334,7 +341,6 @@ G4VPhysicalVolume* TG4RootNavigator::SynchronizeHistory()
     }
   }
   if (depth > level - 1) fHistory.BackLevel(depth - level + 1);
-  if (fNavigator->IsOutside()) pnewvol = NULL;
   return pnewvol;
 }
 
@@ -410,7 +416,7 @@ G4VPhysicalVolume* TG4RootNavigator::LocateGlobalPointAndSetup(
     if (fNavigator->IsOutside()) skip = NULL;
     if (fStepExiting && !fNavigator->GetLevel()) {
       fNavigator->SetOutside();
-      return NULL;
+      return SynchronizeHistory();
     }
     fNavigator->CdNext();
     fNavigator->CrossBoundaryAndLocate(fStepEntering, skip);

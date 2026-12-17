@@ -52,7 +52,7 @@ FastSimulation::FastSimulation() : TG4VUserFastSimulation(), fMessenger(0)
   G4Random::setTheEngine(new CLHEP::RanecuEngine);
   G4Random::setTheSeed(1);
   // Set seed to Garfield random engine
-  ::Garfield::randomEngine.Seed(1);
+  ::Garfield::Random::SetSeed(1);
 
   // Construct the Garfield messenger which defines the Garfield physics
   // specific command

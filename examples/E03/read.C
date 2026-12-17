@@ -11,14 +11,14 @@
 /// \file E03/read.C
 /// \brief Macro for reading the E03 simulated data from Root file
 
-void read()
+void read(Int_t threadId = -1)
 {
 /// Macro for reading the E03 simulated data from Root file
 /// Note that since Root 6 the libraries have to be loaded first
 /// via load_g4a[b,c].C.
+/// \param threadId Use -1 for sequential output or a positive ID for a worker file.
 
   // MC application
-  Int_t threadId = 1;
   Ex03MCApplication* appl
     =  new Ex03MCApplication("Example03", "The example03 MC application");
 
