@@ -60,6 +60,9 @@ class TG4RunManager : public TG4Verbose
   Bool_t ProcessRun(G4int nofEvents);
   Bool_t FinishRun();
 
+  // set methods
+  void SetCurrentEventId(G4int eventId);
+
   // get methods
   Int_t CurrentEvent() const;
   Bool_t SecondariesAreOrdered() const;
@@ -117,6 +120,7 @@ class TG4RunManager : public TG4Verbose
   G4int
     fNEventsProcessed;  ///< Number of events processed in event-by-event mode
   G4bool fInProcessRun; ///< flag while being in BeamOn
+  G4int fCurrentEventId; ///< Event ID available during primary generation
 };
 
 // inline methods
@@ -125,6 +129,12 @@ inline TG4RunManager* TG4RunManager::Instance()
 {
   /// Return this instance
   return fgInstance;
+}
+
+inline void TG4RunManager::SetCurrentEventId(G4int eventId)
+{
+  /// Set the event ID before invoking VMC event and primary callbacks.
+  fCurrentEventId = eventId;
 }
 
 inline void TG4RunManager::UseRootRandom(G4bool useRootRandom)

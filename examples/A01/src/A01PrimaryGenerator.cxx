@@ -103,8 +103,11 @@ void A01PrimaryGenerator::GeneratePrimaries()
   if (fRandomizePrimary) {
     // Int_t i = (Int_t)(2.*gMC->GetRandom()->Rndm());
     // Int_t i = (Int_t)(2.*0.3);
-    static Int_t counter = 0;
-    Int_t i = (counter++) % 5;
+    // Select the primary type independently of worker scheduling.
+    Int_t eventId = gMC->CurrentEvent();
+    // Geant3 numbers events from one, while Geant4 starts at zero.
+    if (gMC->InheritsFrom("TGeant3")) --eventId;
+    Int_t i = eventId % 5;
     switch (i) {
       case 0:
         pdg = kPositron;

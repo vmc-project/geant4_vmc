@@ -100,7 +100,8 @@ TG4RunManager::TG4RunManager(
     fIsMCStackCached(false),
     fHasEventByEventInitialization(false),
     fNEventsProcessed(0),
-    fInProcessRun(false)
+    fInProcessRun(false),
+    fCurrentEventId(-1)
 {
   /// Standard constructor
 
@@ -741,8 +742,8 @@ Int_t TG4RunManager::CurrentEvent() const
 {
   /// Return the number of the current event.
 
-  G4int eventID = fRunManager->GetCurrentEvent()->GetEventID();
-  return eventID;
+  // Geant4 assigns its current-event pointer after GeneratePrimaries returns.
+  return fCurrentEventId;
 }
 
 //_____________________________________________________________________________
