@@ -22,6 +22,7 @@
 #include "Ex03dParticle.h"
 #include "TParticle.h"
 
+#include <deque>
 #include <stack>
 #include <vector>
 
@@ -67,9 +68,10 @@ class Ex03dMCStack : public TVirtualMCStack
  private:
   // data members
   std::stack<TParticle*> fStack; //! < The stack of particles (transient)
-  std::vector<TParticle>* fParticles{
-    new std::vector<TParticle>
-  }; //! < The vector of particle (persistent)
+  // Keep queued and returned particle pointers valid when new tracks are added.
+  std::deque<TParticle>* fParticles{
+    new std::deque<TParticle>
+  }; //! < Stable particle storage for tracking
   //    libc++abi: terminating due to uncaught exception of type
   //    ROOT::RException: TParticle cannot be stored natively in RNTuple
   std::vector<Ex03dParticle>* fExParticles{

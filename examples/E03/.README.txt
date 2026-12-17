@@ -157,6 +157,34 @@
   </pre>
 
 
+\section e03_read Reading output files
+
+  Load the same example variant as used for writing before reading.
+  The read macros default to sequential output without a thread suffix:
+
+  <pre>
+  root[0] .x \link E03/read.C read.C\endlink                 // E03a (Example03.root)
+  root[0] .x \link E03/read_ttree.C read_ttree.C\endlink     // E03d TTree (TExample03.root)
+  root[0] .x \link E03/read_rntuple.C read_rntuple.C\endlink // E03d RNTuple (RExample03.root)
+  </pre>
+
+  Pass a positive thread ID to read a worker file, for example:
+
+  <pre>
+  root[0] .x \link E03/read.C read.C\endlink(1)             // Example03_1.root
+  root[0] .x \link E03/read_ttree.C read_ttree.C\endlink(1) // TExample03_1.root
+  </pre>
+
+  For parallel RNTuple output, read the shared file without a thread suffix:
+
+  <pre>
+  root[0] .L \link E03/read_rntuple.C read_rntuple.C\endlink
+  root[1] read_rntuple_raw(-1, TMCRootManager::kRNTupleParallel);
+  </pre>
+
+  The raw readers also accept a thread ID, defaulting to -1. The raw RNTuple
+  reader additionally accepts a storage mode, defaulting to kRNTuple.
+
 \section e03_s7 Classes
 
 The documentation of all classes and the basic macros for this example

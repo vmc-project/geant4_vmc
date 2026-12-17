@@ -12,15 +12,17 @@
 /// \brief Macro for reading the E03d simulated data from Root file
 ///        written with kTTree mode
 
-void read_ttree()
+#include <TMCRootManager.h>
+
+void read_ttree(Int_t threadId = -1)
 {
 /// Macro for reading the E03d simulated data from Root file
 /// written with kTTree mode.
 /// Note that since Root 6 the libraries have to be loaded first
 /// via load_g4d.C.
+/// \param threadId Use -1 for sequential output or a positive ID for a worker file.
 
   // MC application
-  Int_t threadId = 1;
   Ex03dMCApplication* appl
     =  new Ex03dMCApplication("Example03", "The example03 MC application");
 
@@ -34,12 +36,16 @@ void read_ttree()
 }
 
 // Reading tree without using the Ex03dMCApplication functions
-void read_ttree_raw()
+void read_ttree_raw(Int_t threadId = -1)
 {
     // Open the file and get the TTree
-    TFile* rfile = TFile::Open("TExample03_1.root", "READ");
+    TString treeName = TMCRootManager::GetFileModifier(TMCRootManager::kTTree) + "Example03";
+    TString fileName = treeName;
+    if (threadId > 0) fileName += TString::Format("_%d", threadId);
+    fileName += ".root";
+    TFile* rfile = TFile::Open(fileName, "READ");
     TTree* tree = nullptr;
-    rfile->GetObject("TExample03", tree);
+    rfile->GetObject(treeName.Data(), tree);
 
     // Initialize the pointer to nullptr before reading
     std::vector<Ex03CalorHit>* hits = nullptr;

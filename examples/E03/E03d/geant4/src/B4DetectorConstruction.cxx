@@ -111,16 +111,16 @@ void B4DetectorConstruction::DefineMaterials()
 
 G4VPhysicalVolume* B4DetectorConstruction::DefineVolumes()
 {
-  // Geometry parameters
+  // Geometry parameters: layers are stacked along X, as in the TGeo/VMC geometry.
   G4int nofLayers = 10;
   G4double absoThickness = 10. * mm;
   G4double gapThickness = 5. * mm;
-  G4double calorSizeXY = 10. * cm;
+  G4double calorSizeYZ = 10. * cm;
 
   G4double layerThickness = absoThickness + gapThickness;
   G4double calorThickness = nofLayers * layerThickness;
-  G4double worldSizeXY = 1.2 * calorSizeXY;
-  G4double worldSizeZ = 1.2 * calorThickness;
+  G4double worldSizeX = 1.2 * calorThickness;
+  G4double worldSizeYZ = 1.2 * calorSizeYZ;
 
   // Get materials
   G4Material* defaultMaterial = G4Material::GetMaterial("Galactic");
@@ -138,7 +138,7 @@ G4VPhysicalVolume* B4DetectorConstruction::DefineVolumes()
   // World
   //
   G4VSolid* worldS = new G4Box("World",                // its name
-    worldSizeXY / 2, worldSizeXY / 2, worldSizeZ / 2); // its size
+    worldSizeX / 2, worldSizeYZ / 2, worldSizeYZ / 2); // its size
 
   G4LogicalVolume* worldLV = new G4LogicalVolume(worldS, // its solid
     defaultMaterial,                                     // its material
@@ -157,7 +157,7 @@ G4VPhysicalVolume* B4DetectorConstruction::DefineVolumes()
   // Calorimeter
   //
   G4VSolid* calorimeterS = new G4Box("Calorimeter",        // its name
-    calorSizeXY / 2, calorSizeXY / 2, calorThickness / 2); // its size
+    calorThickness / 2, calorSizeYZ / 2, calorSizeYZ / 2); // its size
 
   G4LogicalVolume* calorLV = new G4LogicalVolume(calorimeterS, // its solid
     defaultMaterial,                                           // its material
@@ -176,7 +176,7 @@ G4VPhysicalVolume* B4DetectorConstruction::DefineVolumes()
   // Layer
   //
   G4VSolid* layerS = new G4Box("Layer",                    // its name
-    calorSizeXY / 2, calorSizeXY / 2, layerThickness / 2); // its size
+    layerThickness / 2, calorSizeYZ / 2, calorSizeYZ / 2); // its size
 
   G4LogicalVolume* layerLV = new G4LogicalVolume(layerS, // its solid
     defaultMaterial,                                     // its material
@@ -185,7 +185,7 @@ G4VPhysicalVolume* B4DetectorConstruction::DefineVolumes()
   new G4PVReplica("LAYE", // its name
     layerLV,              // its logical volume
     calorLV,              // its mother
-    kZAxis,               // axis of replication
+    kXAxis,               // axis of replication
     nofLayers,            // number of replica
     layerThickness);      // witdth of replica
 
@@ -193,14 +193,14 @@ G4VPhysicalVolume* B4DetectorConstruction::DefineVolumes()
   // Absorber
   //
   G4VSolid* absorberS = new G4Box("Abso",                 // its name
-    calorSizeXY / 2, calorSizeXY / 2, absoThickness / 2); // its size
+    absoThickness / 2, calorSizeYZ / 2, calorSizeYZ / 2); // its size
 
   G4LogicalVolume* absorberLV = new G4LogicalVolume(absorberS, // its solid
     absorberMaterial,                                          // its material
     "ABSO");                                                   // its name
 
   fAbsorberPV = new G4PVPlacement(0,          // no rotation
-    G4ThreeVector(0., 0., -gapThickness / 2), // its position
+    G4ThreeVector(-gapThickness / 2, 0., 0.), // its position
     absorberLV,                               // its logical volume
     "ABSO",                                   // its name
     layerLV,                                  // its mother  volume
@@ -212,14 +212,14 @@ G4VPhysicalVolume* B4DetectorConstruction::DefineVolumes()
   // Gap
   //
   G4VSolid* gapS = new G4Box("Gap",                      // its name
-    calorSizeXY / 2, calorSizeXY / 2, gapThickness / 2); // its size
+    gapThickness / 2, calorSizeYZ / 2, calorSizeYZ / 2); // its size
 
   G4LogicalVolume* gapLV = new G4LogicalVolume(gapS, // its solid
     gapMaterial,                                     // its material
     "GAPX");                                         // its name
 
   fGapPV = new G4PVPlacement(0,               // no rotation
-    G4ThreeVector(0., 0., absoThickness / 2), // its position
+    G4ThreeVector(absoThickness / 2, 0., 0.), // its position
     gapLV,                                    // its logical volume
     "GAPX",                                   // its name
     layerLV,                                  // its mother  volume

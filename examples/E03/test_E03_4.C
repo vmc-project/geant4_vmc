@@ -15,7 +15,7 @@
 
 //#include "set_vis.C"
 
-void test_E03_4(const TString& configMacro, Bool_t oldGeometry)
+void test_E03_4(const TString& configMacro = "g4Config1.C", Bool_t oldGeometry = kFALSE)
 {
 /// Macro function for testing example E03
 /// \param configMacro  configuration macro loaded in initialization

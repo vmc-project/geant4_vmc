@@ -165,6 +165,7 @@ void Ex03dMCStack::Reset()
 
   fCurrentTrack = -1;
   fNPrimary = 0;
+  while (!fStack.empty()) fStack.pop();
   fParticles->clear();
   fExParticles->clear();
 }

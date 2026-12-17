@@ -25,6 +25,6 @@
 /run/printProgress 10
 
 /mcDet/setIsUserMaxStep true
-/mcMagField/setIsMonopole true
-/mcMagField/printParameters
+/mcDet/setIsMonopoleField true
+/field/printParameters
 /mcPhysics/rangeCuts  700 um

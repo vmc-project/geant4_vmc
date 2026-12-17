@@ -248,6 +248,12 @@ TGeant4::~TGeant4()
     fgMasterApplicationInstance = 0;
   }
 
+  if (isMaster) {
+    // Visualization cleanup needs the UI manager owned by the Geant4 kernel.
+    // Destroy visualization before the run manager tears down the kernel.
+    delete fVisManager;
+    delete fVisExecutive;
+  }
   delete fRunManager;
   delete fStateManager;
   if (isMaster) {
@@ -256,10 +262,6 @@ TGeant4::~TGeant4()
     delete fPhysicsManager;
   }
   delete fStepManager;
-  if (isMaster) {
-    delete fVisManager;
-    delete fVisExecutive;
-  }
   // G4cout << "TGeant4::~TGeant4 done " << this << G4endl;
 }
 

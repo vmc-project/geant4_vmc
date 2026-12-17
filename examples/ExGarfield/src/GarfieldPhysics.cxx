@@ -203,8 +203,8 @@ void GarfieldPhysics::CreateGeometry()
   const double lTube = 10.;
 
   fGeometrySimple = new Garfield::GeometrySimple();
-  // Make a tube (centered at the origin, inner radius: 0, outer radius: rTube).
-  fTube = new Garfield::SolidTube(0., 0., rWire, rTube, lTube);
+  // Make a tube centered at the origin, excluding the central wire.
+  fTube = new Garfield::SolidTube(0., 0., 0., rWire, rTube, lTube);
   // Add the solid to the geometry, together with the medium inside.
   fGeometrySimple->AddSolid(fTube, fMediumMagboltz);
   fComponentAnalyticField->SetGeometry(fGeometrySimple);
