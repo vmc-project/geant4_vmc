@@ -311,6 +311,9 @@ void TG4PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
   TVirtualMCApplication* mcApplication = TVirtualMCApplication::Instance();
   TVirtualMC* vmc = gMC;
 
+  // Publish the event ID before BeginEvent and GeneratePrimaries callbacks.
+  runManager->SetCurrentEventId(event->GetEventID());
+
   // Begin of event
   TG4StateManager::Instance()->SetNewState(kInEvent);
 
