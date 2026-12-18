@@ -31,7 +31,7 @@ ClassImp(Ex02MCStack)
 
   //_____________________________________________________________________________
   Ex02MCStack::Ex02MCStack(Int_t size)
-  : fParticles(0), fCurrentTrack(-1), fNPrimary(0), fObjectNumber(0)
+  : fParticles(0), fCurrentTrack(-1), fNPrimary(0), fObjectNumber(-1)
 {
   /// Standard constructor
   /// \param size  The stack size
@@ -41,7 +41,7 @@ ClassImp(Ex02MCStack)
 
 //_____________________________________________________________________________
 Ex02MCStack::Ex02MCStack()
-  : fParticles(0), fCurrentTrack(-1), fNPrimary(0), fObjectNumber(0)
+  : fParticles(0), fCurrentTrack(-1), fNPrimary(0), fObjectNumber(-1)
 {
   /// Default constructor
 }
@@ -172,11 +172,10 @@ void Ex02MCStack::Reset()
   // fParticles->Delete();
   fParticles->Clear();
 
-  // Restore Object count
-  // To save space in the table keeping track of all referenced objects
-  // we assume that our events do not address each other. We reset the
-  // object count to what it was at the beginning of the event
-  TProcessID::SetObjectCount(fObjectNumber);
+  // Reuse ROOT reference IDs only when events cannot overlap. Rewinding
+  // this process-wide counter in MT mode can overwrite another worker's
+  // live references with particles from a later event.
+  if (fObjectNumber >= 0) TProcessID::SetObjectCount(fObjectNumber);
 }
 
 //_____________________________________________________________________________
@@ -189,12 +188,12 @@ void Ex02MCStack::SetCurrentTrack(Int_t track)
 }
 
 //_____________________________________________________________________________
-void Ex02MCStack::SetObjectNumber()
+void Ex02MCStack::SetObjectNumber(Bool_t isMT)
 {
-  /// Set the current value of Root object counter into fObjectNumber.
-  /// Tis value will be restored in Reset.
+  /// Save the ROOT object counter for sequential events only.
+  /// \param isMT  Whether the simulation uses multiple worker threads.
 
-  fObjectNumber = TProcessID::GetObjectCount();
+  fObjectNumber = isMT ? -1 : TProcessID::GetObjectCount();
 }
 
 //_____________________________________________________________________________
