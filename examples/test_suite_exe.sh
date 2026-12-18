@@ -225,7 +225,7 @@ do
         $EXE -g3g TGeant3TGeo -rm "test_E03_1.C(\"\", kFALSE)" >& $OUT/test_g3_tgeo_tgeo.out
         if [ "$?" -ne "0" ]; then TMP_FAILED="1" ; fi
         $EXE -g3g TGeant3TGeo -rm "test_E03_2.C(\"\", kFALSE)" >& tmpfile
-        if [ "$?" -ne "0" ]; then TMP_FAILED="$?" ; fi
+        if [ "$?" -ne "0" ]; then TMP_FAILED="1" ; fi
         cat tmpfile >> $OUT/test_g3_tgeo_tgeo.out
         $EXE -g3g TGeant3TGeo -rm "test_E03_3.C(\"\", kFALSE)" >& tmpfile
         if [ "$?" -ne "0" ]; then TMP_FAILED="1" ; fi
@@ -411,6 +411,7 @@ do
         evaluate_test "$TMP_FAILED"
 
         start_test "... Running test with multiple engines G4+G3"
+        TMP_FAILED="0"
         $EXE -g3g TGeant3TGeo -g4g geomRoot -g4vm "" -rm test_E03_multi.C\(\"\",\"\"\) -fe "g4" >& $OUT/test_mult_g4_g3.out
         if [ "$?" -ne "0" ]; then TMP_FAILED="1" ; fi
         evaluate_test "$TMP_FAILED"
@@ -474,13 +475,10 @@ do
       EXE=$EXEDIR"g4vmc_test"$EXAMPLE
       start_test "... Running test with G4, geometry via TGeo, Native navigation"
       $EXE -g4g geomRootToGeant4 -g4vm "" -rm "test_$EXAMPLE.C(\"\")" >& $OUT/test_g4_tgeo_nat.out
-      if [ "$?" -ne "0" ]; then TMP_FAILED="1" ; fi
       evaluate_test "$?"
 
       start_test "... Running test with G4, geometry via TGeo, TGeo navigation"
-      TMP_FAILED="0"
       $EXE -g4g geomRoot -g4vm "" -rm "test_$EXAMPLE.C(\"\")" >& $OUT/test_g4_tgeo_tgeo.out
-      if [ "$?" -ne "0" ]; then TMP_FAILED="1" ; fi
       evaluate_test "$?"
     fi
   fi
