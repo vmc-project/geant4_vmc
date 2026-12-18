@@ -1,0 +1,21 @@
+<map id="examples/A01/src/A01RootDetectorConstruction.cxx" name="examples/A01/src/A01RootDetectorConstruction.cxx">
+<area shape="rect" id="Node000001" title="Implementation of the A01RootDetectorConstruction class." alt="" coords="258,5,437,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,119,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="277,49,121,92,120,87,275,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="143,94,205,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="305,49,216,90,213,85,303,44"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="228,94,325,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="332,48,300,84,296,80,328,45"/>
+<area shape="rect" id="Node000005" href="$A01LocalMagField_8h.html" title="Definition of the A01LocalMagField class." alt="" coords="348,94,488,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="367,45,399,80,395,84,363,48"/>
+<area shape="rect" id="Node000007" href="$A01RootDetectorConstruction_8h.html" title="Definition of the A01RootDetectorConstruction class." alt="" coords="512,94,716,120"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="415,44,559,86,557,92,413,49"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="740,94,811,120"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="438,39,725,91,724,96,437,44"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="353,168,483,193"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="421,120,421,152,415,152,415,120"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="541,168,618,193"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="611,121,594,155,590,152,606,119"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="643,168,716,193"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="627,118,660,154,656,158,623,122"/>
+</map>

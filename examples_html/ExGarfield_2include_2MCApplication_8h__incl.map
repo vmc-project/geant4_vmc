@@ -1,0 +1,25 @@
+<map id="examples/ExGarfield/include/MCApplication.h" name="examples/ExGarfield/include/MCApplication.h">
+<area shape="rect" id="Node000001" title="Definition of the ExGarfield::MCApplication class." alt="" coords="438,5,602,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,166,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,45,168,93,167,88,437,39"/>
+<area shape="rect" id="Node000003" href="$ExGarfield_2include_2DetectorConstruction_8h.html" title="Definition of the ExGarfield::DetectorConstruction class." alt="" coords="190,94,344,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="458,49,321,91,320,86,456,44"/>
+<area shape="rect" id="Node000007" href="$ExGarfield_2include_2SensitiveDetector_8h.html" title="Definition of the ExGarfield::SensitiveDetector class." alt="" coords="368,94,502,120"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="501,48,461,85,457,81,497,44"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="526,94,688,120"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="543,44,584,81,580,85,540,48"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="712,94,819,120"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="582,44,714,86,712,91,581,49"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="843,94,944,120"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="603,42,828,89,827,94,602,47"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="110,168,157,193"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="245,123,171,162,168,158,243,118"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="180,168,258,193"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="261,121,238,156,233,153,257,118"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="282,168,356,193"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="278,118,303,153,299,157,273,121"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="380,168,490,193"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="438,120,438,152,432,152,432,120"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="514,168,596,193"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="457,118,523,157,520,162,454,123"/>
+</map>

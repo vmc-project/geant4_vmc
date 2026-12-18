@@ -1,0 +1,21 @@
+<map id="examples/E03/E03d/src/Ex03DetectorConstruction.cxx" name="examples/E03/E03d/src/Ex03DetectorConstruction.cxx">
+<area shape="rect" id="Node000001" title="Implementation of the Ex03DetectorConstruction class." alt="" coords="438,5,635,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,116,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,46,132,96,131,91,437,40"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="140,94,253,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="452,49,265,92,263,87,451,44"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="278,94,387,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="487,49,379,90,377,85,485,44"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="411,94,472,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="515,48,470,86,466,82,511,44"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="497,94,576,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="539,46,539,78,534,78,534,46"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="600,94,697,120"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="566,44,620,82,617,87,563,49"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="720,94,902,120"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="606,44,755,87,753,92,604,49"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="926,94,998,120"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="636,40,911,91,910,96,635,46"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1022,94,1062,120"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="636,32,806,53,906,70,1008,91,1006,97,905,75,805,58,635,38"/>
+</map>

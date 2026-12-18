@@ -1,0 +1,38 @@
+<map id="examples/E03/E03d/testE03d.cxx" name="examples/E03/E03d/testE03d.cxx">
+<area shape="rect" id="Node000001" title="The Geant4 VMC example E03d test application." alt="" coords="633,5,845,31"/>
+<area shape="rect" id="Node000002" href="$Ex03dMCApplication_8h.html" title="Definition of the Ex03dMCApplication class." alt="" coords="478,79,629,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="708,34,600,75,598,71,706,29"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="653,79,729,105"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="733,33,710,67,705,64,729,30"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="752,79,824,105"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="749,30,774,65,769,68,745,33"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="848,79,902,105"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="763,29,840,69,837,74,761,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,153,166,178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="478,107,181,152,180,147,477,102"/>
+<area shape="rect" id="Node000004" href="$E03d_2include_2Ex03DetectorConstruction_8h.html" title="Definition of the Ex03DetectorConstruction class." alt="" coords="190,153,371,178"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="508,108,342,151,340,146,506,103"/>
+<area shape="rect" id="Node000008" href="$Ex03dCalorimeterSD_8h.html" title="Definition of the Ex03dCalorimeterSD class." alt="" coords="394,153,545,178"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="541,107,497,144,494,140,538,103"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="569,153,706,178"/>
+<area shape="poly" id="edge13_Node000002_Node000013" title=" " alt="" coords="569,103,613,140,610,144,566,107"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="730,153,892,178"/>
+<area shape="poly" id="edge14_Node000002_Node000014" title=" " alt="" coords="598,103,753,145,752,151,596,108"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="916,153,1023,178"/>
+<area shape="poly" id="edge15_Node000002_Node000015" title=" " alt="" coords="626,103,901,149,900,155,625,108"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="160,226,206,252"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="265,181,213,219,210,215,262,177"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="339,300,416,326"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="277,180,267,214,266,233,272,251,295,276,325,293,323,298,292,280,267,253,261,234,261,213,272,178"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="281,226,354,252"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="289,177,307,211,302,214,284,180"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="378,226,460,252"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="463,180,438,215,434,212,459,177"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="484,226,541,252"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="479,177,499,211,495,214,474,180"/>
+<area shape="rect" id="Node000011" href="$E03d_2include_2Ex03CalorHit_8h.html" title="Definition of the Ex03CalorHit class." alt="" coords="564,226,671,252"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="496,176,580,217,577,222,493,181"/>
+<area shape="poly" id="edge11_Node000011_Node000006" title=" " alt="" coords="578,255,432,298,430,293,576,250"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="575,300,660,326"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="620,252,620,284,615,284,615,252"/>
+</map>

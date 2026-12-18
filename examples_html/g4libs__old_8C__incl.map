@@ -1,0 +1,25 @@
+<map id="examples/macro/g4libs_old.C" name="examples/macro/g4libs_old.C">
+<area shape="rect" id="Node000001" title="Old macro for loading Geant4 and Geant4 VMC libraries." alt="" coords="408,5,562,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,63,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="407,40,259,62,79,96,78,91,258,57,406,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="87,94,141,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="408,43,293,65,156,96,155,91,292,60,407,38"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="165,94,234,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="414,49,249,95,248,89,413,44"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="257,94,328,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="438,49,337,90,335,85,436,44"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="353,94,419,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="462,48,415,86,411,82,459,44"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="443,94,526,120"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="487,46,487,78,482,78,482,46"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="551,94,613,120"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="510,44,557,82,554,86,507,48"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="637,94,703,120"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="532,44,629,85,627,90,530,49"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="728,94,796,120"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="555,44,713,89,712,94,553,49"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="820,94,923,120"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="563,40,805,89,803,94,562,45"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="946,94,1023,120"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="563,34,728,57,932,91,931,96,728,62,562,39"/>
+</map>

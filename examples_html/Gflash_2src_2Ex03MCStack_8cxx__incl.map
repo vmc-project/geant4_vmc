@@ -1,0 +1,13 @@
+<map id="examples/Gflash/src/Ex03MCStack.cxx" name="examples/Gflash/src/Ex03MCStack.cxx">
+<area shape="rect" id="Node000001" title=" " alt="" coords="201,5,340,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,115,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,49,108,91,106,86,217,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="139,94,205,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="248,48,201,86,197,82,245,44"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="229,94,312,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="273,46,273,78,268,78,268,46"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="337,94,450,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="302,44,363,83,360,88,300,49"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="474,94,545,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="331,44,460,86,458,91,329,49"/>
+</map>

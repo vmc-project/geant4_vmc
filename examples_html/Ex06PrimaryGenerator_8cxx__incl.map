@@ -1,0 +1,21 @@
+<map id="examples/E06/src/Ex06PrimaryGenerator.cxx" name="examples/E06/src/Ex06PrimaryGenerator.cxx">
+<area shape="rect" id="Node000001" title="Implementation of the class." alt="" coords="381,5,581,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,128,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="381,49,144,94,143,88,380,43"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="152,94,221,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="408,49,236,95,235,90,407,44"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="244,94,342,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="435,49,337,90,335,85,433,44"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="366,94,477,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="468,48,442,83,437,80,464,45"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="500,94,585,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="498,45,526,80,522,83,494,48"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="609,94,705,120"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="526,44,617,85,615,90,524,49"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="729,94,860,120"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="560,44,732,87,731,92,559,49"/>
+<area shape="rect" id="Node000009" href="$Ex06PrimaryGenerator_8h.html" title="Definition of the Ex06PrimaryGenerator class." alt="" coords="884,94,1044,120"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="582,41,875,88,874,94,581,46"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="884,168,1044,193"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="966,120,966,152,961,152,961,120"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="examples/Monopole/exampleMonopole.cxx" name="examples/Monopole/exampleMonopole.cxx">
+<area shape="rect" id="Node000001" title="The Geant4 VMC example Monopole application executable." alt="" coords="206,5,395,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,159,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,49,131,91,129,86,245,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="183,94,298,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="288,48,261,83,257,80,284,45"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="322,94,399,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="318,45,344,80,340,83,313,48"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="422,94,494,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="341,44,421,84,419,89,339,49"/>
+</map>

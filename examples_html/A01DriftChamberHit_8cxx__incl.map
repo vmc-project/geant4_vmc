@@ -1,0 +1,13 @@
+<map id="examples/A01/src/A01DriftChamberHit.cxx" name="examples/A01/src/A01DriftChamberHit.cxx">
+<area shape="rect" id="Node000001" title="Implementation of the A01DriftChamberHit class." alt="" coords="121,5,297,46"/>
+<area shape="rect" id="Node000002" href="$A01DriftChamberHit_8h.html" title="Definition of the A01DriftChamberHit class." alt="" coords="69,94,216,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,48,165,83,161,80,191,45"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="240,94,312,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="228,45,258,80,254,83,224,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,168,80,193"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="127,122,73,160,70,156,124,118"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="104,168,181,193"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="145,120,145,152,140,152,140,120"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="206,168,290,193"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="162,118,219,156,216,161,159,122"/>
+</map>

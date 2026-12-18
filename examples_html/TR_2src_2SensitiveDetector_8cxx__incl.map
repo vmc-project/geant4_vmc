@@ -1,0 +1,9 @@
+<map id="examples/TR/src/SensitiveDetector.cxx" name="examples/TR/src/SensitiveDetector.cxx">
+<area shape="rect" id="Node000001" title="Implementation of the SensitiveDetector class." alt="" coords="124,5,301,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,140,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,49,108,88,106,84,176,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="164,94,261,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,46,215,78,210,78,210,46"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="285,94,356,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="241,44,293,82,290,87,238,49"/>
+</map>
