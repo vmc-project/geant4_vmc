@@ -80,6 +80,7 @@ function start_test()
   [[ "$CURRENT_TEST" != "0" ]] && { echo "Currently in test $CURRENT_TEST which needs to be finished first. Check this script and call \"finish_test\" first": exit 1; }
   local user_message="$1"
   CURRENT_TEST=`expr $FAILED + $PASSED + 1`
+  CURRENT_TEST_STATUS="0"
   CURRENT_LOG=$TMPDIR/test_$CURRENT_TEST.out
   touch $CURRENT_LOG
 
@@ -93,7 +94,7 @@ function start_test()
 
 function run_test_case()
 {
-  if [[ "CURRENT_TEST" == "0" ]]
+  if [[ "$CURRENT_TEST" == "0" ]]
   then
     echo "ERROR: Not in test. Call \"start_test\" first"
   else
@@ -110,7 +111,11 @@ function run_test_case()
         echo "Run command: $run_string"
       fi
       $run_string &> $log_file_tmp
-      CURRENT_TEST_STATUS="$?"
+      local case_status="$?"
+      # Keep failures from earlier cases in this test group.
+      if [ "$case_status" -ne "0" ]; then
+        CURRENT_TEST_STATUS="$case_status"
+      fi
       cat $log_file_tmp >> $CURRENT_LOG
     fi
   fi
