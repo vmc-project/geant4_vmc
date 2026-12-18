@@ -67,7 +67,8 @@ class Ex03dMCStack : public TVirtualMCStack
 
  private:
   // data members
-  std::stack<TParticle*> fStack; //! < The stack of particles (transient)
+  /// The stack of particles (transient)
+  std::stack<TParticle*> fStack; //!
   // Keep queued and returned particle pointers valid when new tracks are added.
   std::deque<TParticle>* fParticles{
     new std::deque<TParticle>

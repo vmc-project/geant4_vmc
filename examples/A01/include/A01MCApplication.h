@@ -93,7 +93,8 @@ class A01MCApplication : public TVirtualMCApplication
   void RegisterStack() const;
 
   // data members
-  mutable TMCRootManager* fRootManager; //!< Root manager
+  /// Root manager
+  mutable TMCRootManager* fRootManager; //!
   Bool_t fWriteStack;                   ///< Option to write stack
   Bool_t fWriteHits;                    ///< Option to write hits
   /// Option to use local magnetic field (working only with Geant4 !)

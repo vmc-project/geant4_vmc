@@ -77,7 +77,8 @@ class MCApplication : public TVirtualMCApplication
   void RegisterStack() const;
 
   // data members
-  mutable TMCRootManager* fRootManager;   //!< Root manager
+  /// Root manager
+  mutable TMCRootManager* fRootManager; //!
   Ex03MCStack* fStack;                    ///< The VMC stack
   DetectorConstruction* fDetConstruction; ///< Dector construction
   TGeoUniformMagField* fMagField;         ///< Magnetic field
