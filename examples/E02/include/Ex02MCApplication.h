@@ -72,7 +72,8 @@ class Ex02MCApplication : public TVirtualMCApplication
   void RegisterStack() const;
 
   // data members
-  mutable TMCRootManager* fRootManager;      //!< Root manager
+  /// Root manager
+  mutable TMCRootManager* fRootManager; //!
   Ex02MCStack* fStack;                       ///< VMC stack
   Ex02DetectorConstruction fDetConstruction; ///< Dector construction
   Ex02TrackerSD* fTrackerSD;                 ///< Tracker SD

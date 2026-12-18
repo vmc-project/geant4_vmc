@@ -89,7 +89,8 @@ class MCApplication : public TVirtualMCApplication
   void BookHisto() const;
 
   // data members
-  mutable TMCRootManager* fRootManager; //!< Root manager
+  /// Root manager
+  mutable TMCRootManager* fRootManager; //!
   Int_t fPrintModulo;  ///< The event modulus number to be printed
   Int_t fEventNo;      ///< Event counter
   TMCVerbose fVerbose; ///< VMC verbose helper

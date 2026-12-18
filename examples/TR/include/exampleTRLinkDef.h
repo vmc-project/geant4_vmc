@@ -21,6 +21,5 @@
 #pragma link C++ class VMC::TR::DetectorConstruction + ;
 #pragma link C++ class VMC::TR::MCApplication + ;
 #pragma link C++ class VMC::TR::PrimaryGenerator + ;
-#pragma link C++ class std::stack < TParticle*, deque < TParticle*>> + ;
 
 #endif

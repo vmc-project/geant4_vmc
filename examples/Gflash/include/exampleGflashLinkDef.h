@@ -22,6 +22,5 @@
 #pragma link C++ class VMC::Gflash::SensitiveDetector + ;
 #pragma link C++ class VMC::Gflash::PrimaryGenerator + ;
 #pragma link C++ class Ex03MCStack + ;
-#pragma link C++ class std::stack < TParticle*, deque < TParticle*>> + ;
 
 #endif

@@ -60,7 +60,8 @@ class Ex02MCStack : public TVirtualMCStack
 
  private:
   // data members
-  std::stack<Ex02Particle*> fStack; //!< The stack of particles (transient)
+  /// The stack of particles (transient)
+  std::stack<Ex02Particle*> fStack; //!
   TObjArray* fParticles;            ///< The array of particle (persistent)
   Int_t fCurrentTrack;              ///< The current track number
   Int_t fNPrimary;                  ///< The number of primaries

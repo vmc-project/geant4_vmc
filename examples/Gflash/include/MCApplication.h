@@ -87,7 +87,8 @@ class MCApplication : public TVirtualMCApplication
   void ComputeEventStatistics() const;
 
   // data members
-  mutable TMCRootManager* fRootManager;   //!< Root manager
+  /// Root manager
+  mutable TMCRootManager* fRootManager; //!
   Int_t fEventNo;                         ///< Event counter
   TMCVerbose fVerbose;                    ///< VMC verbose helper
   Ex03MCStack* fStack;                    ///< VMC stack
