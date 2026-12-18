@@ -22,7 +22,6 @@
 
 #include <TMCRootManager.h>
 
-#include <Riostream.h>
 #include <TGeoManager.h>
 #include <TInterpreter.h>
 #include <TPDGCode.h>
@@ -32,6 +31,8 @@
 #include <TVector3.h>
 #include <TVirtualGeoTrack.h>
 #include <TVirtualMC.h>
+
+#include <iostream>
 
 using namespace std;
 

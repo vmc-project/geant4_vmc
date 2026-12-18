@@ -23,8 +23,6 @@
 #include <GFlashParticleBounds.hh>
 #include <GFlashShowerModel.hh>
 
-#include <Riostream.h>
-
 using namespace std;
 
 //_____________________________________________________________________________

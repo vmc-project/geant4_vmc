@@ -15,9 +15,9 @@
 /// \date 12/05/2012
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
-
 #include "A01EmCalorHit.h"
+
+#include <iostream>
 
 using namespace std;
 

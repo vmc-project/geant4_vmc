@@ -38,7 +38,6 @@
 #include <G3toG4.hh>
 #endif
 
-#include "Riostream.h"
 #include <TGeoMatrix.h>
 
 #ifdef USE_VGM
@@ -53,6 +52,7 @@
 #include <cstdlib>
 #include <iomanip>
 #include <math.h>
+#include <sstream>
 #include <vector>
 
 TG4GeometryServices* TG4GeometryServices::fgInstance = 0;

@@ -22,13 +22,14 @@
 /// \date 06/03/2002
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TGeoManager.h>
 #include <TGeoMatrix.h>
 #include <TGeoVolume.h>
 #include <TVirtualMC.h>
 
 #include "Ex03DetectorConstructionOld.h"
+
+#include <iostream>
 
 using namespace std;
 

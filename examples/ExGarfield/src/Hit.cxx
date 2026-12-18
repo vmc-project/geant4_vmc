@@ -15,9 +15,10 @@
 /// \date 28/10/2015
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
-
 #include "Hit.h"
+
+#include <iomanip>
+#include <iostream>
 
 using namespace std;
 

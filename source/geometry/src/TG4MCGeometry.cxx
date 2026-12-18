@@ -53,9 +53,10 @@
 #include <G4Tubs.hh>
 #include <G4TwistedTrap.hh>
 
-#include <Riostream.h>
 #include <TArrayD.h>
 #include <TString.h>
+
+#include <sstream>
 
 #ifdef USE_G3TOG4
 /// Extern global method from g3tog4

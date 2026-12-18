@@ -15,7 +15,6 @@
 /// \date 28/10/2015
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TGeoBBox.h>
 #include <TGeoElement.h>
 #include <TGeoManager.h>

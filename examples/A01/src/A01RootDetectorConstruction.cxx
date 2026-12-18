@@ -15,13 +15,14 @@
 /// \date 12/05/2012
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TGeoManager.h>
 #include <TList.h>
 #include <TVirtualMC.h>
 
 #include "A01LocalMagField.h"
 #include "A01RootDetectorConstruction.h"
+
+#include <iostream>
 
 /// \cond CLASSIMP
 ClassImp(A01RootDetectorConstruction)

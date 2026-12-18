@@ -15,7 +15,6 @@
 /// \date 15/07/2018
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TGeoElement.h>
 #include <TGeoManager.h>
 #include <TGeoMaterial.h>
@@ -23,6 +22,8 @@
 #include <TVirtualMC.h>
 
 #include "DetectorConstruction.h"
+
+#include <iostream>
 
 using namespace std;
 

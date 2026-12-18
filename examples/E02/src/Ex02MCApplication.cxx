@@ -20,7 +20,6 @@
 #include "Ex02MCStack.h"
 #include "Ex02MagField.h"
 
-#include <Riostream.h>
 #include <TGeoManager.h>
 #include <TInterpreter.h>
 #include <TMCRootManager.h>
@@ -28,6 +27,8 @@
 #include <TROOT.h>
 #include <TVirtualGeoTrack.h>
 #include <TVirtualMC.h>
+
+#include <iostream>
 
 using namespace std;
 

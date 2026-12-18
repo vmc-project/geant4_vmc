@@ -33,7 +33,11 @@
 #include <G4VVisManager.hh>
 #include <Randomize.hh>
 
+#if __has_include(<ROOT/RVersion.hxx>)
+#include <ROOT/RVersion.hxx>
+#else
 #include <RVersion.h>
+#endif
 #include <TSystem.h>
 #include <TVirtualMC.h>
 #include <TVirtualMCApplication.h>

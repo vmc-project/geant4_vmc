@@ -16,7 +16,6 @@
 /// \date 21/08/2019
 /// \author Benedikt Volkel, CERN
 
-#include <Riostream.h>
 #include <TGeoElement.h>
 #include <TGeoManager.h>
 #include <TGeoMaterial.h>
@@ -25,9 +24,10 @@
 #include <TThread.h>
 #include <TVirtualMC.h>
 
-#include <set>
-
 #include "Ex03cDetectorConstruction.h"
+
+#include <iostream>
+#include <set>
 
 using namespace std;
 

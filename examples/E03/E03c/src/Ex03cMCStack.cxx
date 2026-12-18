@@ -15,7 +15,6 @@
 /// \date 21/08/2019
 /// \author Benedikt Volkel, CERN
 
-#include <Riostream.h>
 #include <TClonesArray.h>
 #include <TError.h>
 #include <TParticle.h>
@@ -23,6 +22,8 @@
 #include "TMCManager.h"
 
 #include "Ex03cMCStack.h"
+
+#include <iostream>
 
 using namespace std;
 

@@ -16,12 +16,13 @@
 /// \date 06/03/2002
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TClonesArray.h>
 #include <TError.h>
 #include <TParticle.h>
 
 #include "Ex03MCStack.h"
+
+#include <iostream>
 
 using namespace std;
 

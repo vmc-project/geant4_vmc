@@ -15,7 +15,6 @@
 /// \date 12/05/2012
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TLorentzVector.h>
 #include <TMCRootManager.h>
 #include <TTree.h>
@@ -23,6 +22,8 @@
 
 #include "A01EmCalorHit.h"
 #include "A01EmCalorimeterSD.h"
+
+#include <iostream>
 
 /// \cond CLASSIMP
 ClassImp(A01EmCalorimeterSD)
