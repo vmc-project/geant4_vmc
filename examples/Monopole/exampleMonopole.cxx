@@ -27,6 +27,8 @@
 
 #include "TROOT.h"
 
+#include <iostream>
+
 /// Application main program
 int main(int argc, char** argv)
 {
