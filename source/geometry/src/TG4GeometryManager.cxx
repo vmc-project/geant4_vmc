@@ -158,7 +158,12 @@ void TG4GeometryManager::CreateMCGeometry()
 
   if (fUserGeometry == "VMCtoRoot" || fUserGeometry == "Root" ||
       fUserGeometry == "VMC+RootToGeant4") {
-    if (!gGeoManager) new TGeoManager("TGeo", "Root geometry manager");
+    // Pure TGeo construction creates or imports its manager in the
+    // application's ConstructGeometry(). Avoid an empty manager that the
+    // application would immediately replace. VMC construction needs one.
+    if (!gGeoManager && fUserGeometry != "Root") {
+      new TGeoManager("TGeo", "Root geometry manager");
+    }
     fMCGeometry = new TGeoMCGeometry();
   }
 }

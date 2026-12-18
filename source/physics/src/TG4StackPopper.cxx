@@ -18,6 +18,7 @@
 #include "TG4TrackInformation.h"
 
 #include <G4IonTable.hh>
+#include <G4Step.hh>
 #include <G4Track.hh>
 
 #include <TParticle.h>
@@ -83,7 +84,7 @@ G4double TG4StackPopper::PostStepGetPhysicalInteractionLength(
 
 //_____________________________________________________________________________
 G4VParticleChange* TG4StackPopper::PostStepDoIt(
-  const G4Track& track, const G4Step& /*step*/)
+  const G4Track& track, const G4Step& step)
 {
   /// Add particles from the stack as secondaries to the current particle
 
@@ -125,7 +126,17 @@ G4VParticleChange* TG4StackPopper::PostStepDoIt(
 
     G4ThreeVector position =
       TG4ParticlesManager::Instance()->GetParticlePosition(particle);
-    G4double time = particle->T() * TG4G3Units::Time();
+    const G4double vmcTime = particle->T();
+    G4double time = vmcTime * TG4G3Units::Time();
+    const G4double parentTime = step.GetPreStepPoint()->GetGlobalTime();
+    // Recover the exact pre-step time when copied through TrackPosition
+    // (division) or TrackTime (multiplication by the inverse unit). The
+    // conversion back to Geant4 units can otherwise move it backwards.
+    if (time < parentTime &&
+        (vmcTime == parentTime / TG4G3Units::Time() ||
+         vmcTime == parentTime * TG4G3Units::InverseTime())) {
+      time = parentTime;
+    }
 
     G4Track* secondaryTrack = new G4Track(dynamicParticle, time, position);
 
