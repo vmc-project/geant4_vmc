@@ -23,7 +23,6 @@
 /// \date 06/03/2002
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TGeoElement.h>
 #include <TGeoManager.h>
 #include <TGeoMaterial.h>
@@ -33,9 +32,10 @@
 #include <TThread.h>
 #include <TVirtualMC.h>
 
-#include <set>
-
 #include "Ex03DetectorConstruction.h"
+
+#include <iostream>
+#include <set>
 
 using namespace std;
 

@@ -15,7 +15,6 @@
 #include "TG4WorkerInitialization.h"
 #include "TG4RunManager.h"
 
-#include <RVersion.h>
 #include <TVirtualMCApplication.h>
 
 #include <G4AutoLock.hh>

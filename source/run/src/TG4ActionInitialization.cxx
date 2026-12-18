@@ -24,7 +24,6 @@
 #include "TG4TrackingAction.h"
 #include "TGeant4.h"
 
-#include <RVersion.h>
 #include <TInterpreter.h>
 #include <TROOT.h>
 #include <TVirtualMCApplication.h>

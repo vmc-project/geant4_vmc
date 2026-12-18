@@ -90,7 +90,6 @@ Ex06PrimaryGenerator::~Ex06PrimaryGenerator()
 // private methods
 //
 
-#include <Riostream.h>
 //_____________________________________________________________________________
 void Ex06PrimaryGenerator::GeneratePrimary()
 {

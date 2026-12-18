@@ -15,7 +15,6 @@
 /// \date 12/05/2012
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TDatabasePDG.h>
 #include <TPDGCode.h>
 #include <TParticlePDG.h>

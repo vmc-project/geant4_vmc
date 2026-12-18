@@ -23,7 +23,6 @@
 
 #include <TMCRootManager.h>
 
-#include <Riostream.h>
 #include <TGeoManager.h>
 #include <TGeoUniformMagField.h>
 #include <TH1.h>
@@ -33,6 +32,8 @@
 #include <TROOT.h>
 #include <TVirtualGeoTrack.h>
 #include <TVirtualMC.h>
+
+#include <iostream>
 
 using namespace std;
 

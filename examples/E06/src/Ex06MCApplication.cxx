@@ -15,7 +15,6 @@
 /// \date 16/05/2005
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TGeoManager.h>
 #include <TGeoUniformMagField.h>
 #include <TInterpreter.h>
@@ -29,6 +28,8 @@
 #include "Ex06DetectorConstructionOld.h"
 #include "Ex06MCApplication.h"
 #include "Ex06PrimaryGenerator.h"
+
+#include <iostream>
 
 using namespace std;
 

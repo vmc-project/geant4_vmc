@@ -19,7 +19,6 @@
 #include "Ex01DetectorConstructionOld.h"
 #include "Ex01MCStack.h"
 
-#include <Riostream.h>
 #include <TArrayD.h>
 #include <TGeoManager.h>
 #include <TGeoMaterial.h>
@@ -29,6 +28,8 @@
 #include <TROOT.h>
 #include <TThread.h>
 #include <TVirtualMC.h>
+
+#include <iostream>
 
 using namespace std;
 

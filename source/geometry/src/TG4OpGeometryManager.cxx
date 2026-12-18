@@ -46,7 +46,6 @@
 #include <G4Tubs.hh>
 #include <G4TwistedTrap.hh>
 
-#include <Riostream.h>
 #include <TArrayD.h>
 #include <TString.h>
 

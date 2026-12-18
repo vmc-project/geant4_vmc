@@ -20,7 +20,6 @@
 #include "Ex03PrimaryGenerator.h"
 #include "Ex03dMCStack.h"
 
-#include <Riostream.h>
 #include <TGeoManager.h>
 #include <TGeoUniformMagField.h>
 #include <TInterpreter.h>
@@ -31,6 +30,8 @@
 #include <TVector3.h>
 #include <TVirtualGeoTrack.h>
 #include <TVirtualMC.h>
+
+#include <iostream>
 
 using namespace std;
 

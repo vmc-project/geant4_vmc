@@ -17,9 +17,9 @@
 /// \date 06/03/2002
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
-
 #include "Ex03CalorHit.h"
+
+#include <iostream>
 
 using namespace std;
 

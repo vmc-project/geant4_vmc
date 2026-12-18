@@ -17,7 +17,6 @@
 /// \date 16/05/2005
 /// \author I. Hrivnacova; IPN, Orsay
 
-#include <Riostream.h>
 #include <TGeoManager.h>
 #include <TThread.h>
 #include <TVirtualMC.h>

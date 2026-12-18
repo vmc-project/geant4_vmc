@@ -18,11 +18,13 @@
 #include "SensitiveDetector.h"
 #include "Hit.h"
 
-#include <Riostream.h>
 #include <TLorentzVector.h>
 #include <TMCRootManager.h>
 #include <TTree.h>
 #include <TVirtualMC.h>
+
+#include <iomanip>
+#include <iostream>
 
 /// \cond CLASSIMP
 ClassImp(VMC::Gflash::SensitiveDetector)

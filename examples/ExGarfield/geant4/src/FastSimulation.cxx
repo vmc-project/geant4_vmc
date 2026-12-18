@@ -32,8 +32,6 @@
 #include <GFlashShowerModel.hh>
 #include <Randomize.hh>
 
-#include <Riostream.h>
-
 using namespace std;
 
 namespace VMC
