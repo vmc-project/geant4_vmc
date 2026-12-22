@@ -15,7 +15,7 @@
 ///
 /// \author I. Hrivnacova; IPN, Orsay
 
-#define GEANT4_VMC_RELEASE "6.8"
-#define GEANT4_VMC_RELEASE_DATE "2 February 2026"
+#define GEANT4_VMC_RELEASE "6.9"
+#define GEANT4_VMC_RELEASE_DATE "22 December 2026"
 
 #endif // TG4_VERSION_H

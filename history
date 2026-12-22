@@ -9,6 +9,85 @@
 
 Tags (history):
 ===============
+  22/12/2026
+  v6-9:
+    Geant4 VMC:
+    - Migration to Geant4 11.5:
+      - TGeant4: destroy visualization managers before run-manager teardown.
+    - Migration to ROOT 6.42:
+      - Replace deprecated ROOT headers with standard headers and
+        ROOT/RVersion.hxx, retaining compatibility with older ROOT versions.
+    - Consistent volume hierarchy and identifiers across geometry options:
+      - Account for TGeo assembly levels in CurrentVolOffID/Name with native
+        Geant4 navigation; cache assembly information after construction.
+        Disable with /mcDet/setAccountAssemblyLevels false when the previous
+        hierarchy behavior is required. (#87, #88)
+      - Unify VMC volume IDs for reflected volumes and Gsposp variants;
+        apply name-based settings to all corresponding logical volumes. (#91)
+      - Attach sensitive detectors to reflected volumes and correct division
+        copy numbers with VMC+RootToGeant4 geometry. (#89)
+    - Support multiple tracking media sharing one material:
+      - TG4MediumMap: retain all distinct material-medium associations.
+      - Use the lowest effective cut per particle type for production
+        thresholds and cuts-table output; warn when a material has multiple
+        associated media. (#96)
+    - Report radioactive decay separately from particle decay with the
+      VMC kPRadDecay process code. (#83)
+    - Fixes and improvements in multi-threaded mode:
+      - Keep on-the-fly maximum-step overrides and PDG encoding caches
+        thread-local. (#92)
+      - Apply global process controls and special cuts on worker threads
+        by sharing the special physics list instance.
+      - Make CurrentEvent() available before BeginEvent and GeneratePrimaries.
+    - TG4StackPopper: recover exact pre-step timestamps copied through the
+      VMC API to avoid rounding-induced TRACK001 warnings.
+    - TG4GeometryManager: avoid creating a placeholder TGeoManager for pure
+      TGeo construction that the application would immediately replace.
+
+    G4Root:
+    - TG4RootNavigator: clear navigation history when tracks leave the world.
+
+    Examples:
+    - Add E03d demonstrating RNTuple output through TMCRootManager, with
+      run/read macros for TTree, RNTuple and parallel RNTuple output. (#85, #86)
+    - Fix ROOT I/O initialization on workers and update read macros for
+      sequential files and explicit worker-file selection. (#84, #86)
+    - E03a-E03d: align native B4 geometry with the VMC and TGeo definitions.
+    - E03d: keep queued particle pointers stable as the stack grows and
+      clear pending tracks on reset.
+    - A01: select primary species using CurrentEvent() for deterministic
+      event numbering in multi-threaded mode.
+    - E02: avoid resetting ROOT's shared object counter in multi-threaded
+      mode, preventing corruption of mother/daughter references.
+    - Correct transient ROOT annotations for tracking queues and ROOT
+      managers; remove obsolete std::stack dictionary entries.
+    - ExGarfield: support modern Garfield CMake packages and update random
+      seed initialization and tube construction for the current APIs.
+    - Monopole: update magnetic-field commands and fix executable
+      compilation with Geant3.
+    - Add assembly-hierarchy and reflected-hit tests, include E03d in test
+      suites, and fix failure-status reporting in both test-suite scripts.
+    - Align executable test and run settings with the ROOT macros, including
+      navigation, E06 physics, E03 cuts and event counts, and mixed-engine
+      special physics and initialization order.
+    - run_suite_exe.sh: report individual failures and return a nonzero
+      exit status if any run fails.
+
+    Build and tests:
+    - Remove the obsolete Pythia6 dependency from Geant3 example configuration.
+    - Add navigator world-exit and E03d particle-stack regression tests.
+    - Add the material-media regression test, enabled with
+      Geant4VMC_BUILD_TESTS (default OFF).
+    - Prefer repository CMake modules when building examples, restoring
+      Geant3 Garfield executable builds with modern Garfield packages.
+    - Update physics-list tests for Geant4 11.5, including default EM
+      variants and GNDS 2.0 LEND data.
+    - Refresh example reference outputs for Geant3, Geant4 and mixed-engine
+      configurations, including E03d.
+
+    Tested with VMC 2.3, Geant4 11.5 (with embedded CLHEP 2.4.7.1),
+      Root 6.40/02 and 6.42/02, VGM 5.5.2, Garfield 2026.10
+
   02/02/2026
   v6-8:
     Geant4 VMC:
