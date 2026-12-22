@@ -1,32 +1,21 @@
-   ------------------------------------------------------------------
-  | Welcome to ROOT 6.30/00                        https://root.cern |
-  | (c) 1995-2023, The ROOT Team; conception: R. Brun, F. Rademakers |
-  | Built for macosxarm64 on Dec 08 2023, 10:25:56                   |
-  | From tags/v6-30-00@                                              |
-  | With Apple clang version 14.0.0 (clang-1400.0.29.102)            |
-  | Try '.help'/'.?', '.demo', '.license', '.credits', '.quit'/'.q'  |
-   ------------------------------------------------------------------
-
-
 Processing load_g3.C...
 Loading VMC library ...
 Loading Geant3 libraries ... finished
-Heed:
-    Database path: /Users/ivana/work/projects/vmc/dev/garfieldpp/Heed/heed++/database
 Processing test_ExGarfield.C("g3tgeoConfig.C")...
 
 =============================================================
  Virtual Monte Carlo Library
- Version 2.0 ( 10 February 2022 )
+ Version 2.3 ( 22 December 2026 )
 =============================================================
 
 =============================================================
  Geant3 Virtual Monte Carlo 
- Version 4.2 ( 9 February 2023 )
+ Version 4.5 ( 6 January 2026 )
  WWW : https://vmc-project.github.io/
 =============================================================
 
 Geant3 has been created.
+TMCRootManager::OpenFile: ExampleExGarfield.root
 Info in <TGeoManager::TGeoManager>: Geometry Garfield_geometry, ExGarfield VMC example geometry created
 Info in <TGeoManager::SetTopVolume>: Top volume is World. Master volume is World
 Info in <TGeoNavigator::BuildCache>: --- Maximum geometry depth set to 100
@@ -55,13 +44,13 @@ Info in <TGeoManager::Export>: Exporting Garfield_geometry ExGarfield VMC exampl
    Absorber: total energy: 13.3199 MeV       total track length: 1.00011 cm
         Gas: total energy: 5.72095 keV           avalanche size:       0       gain:       0
 
- MZSTOR.  ZEBRA table base TAB(0) in /MZCC/ at adr   165388151     9DB9F77 HEX
+ MZSTOR.  ZEBRA table base TAB(0) in /MZCC/ at adr   174978843     A6DF71B HEX
 
  MZSTOR.  Initialize Store  0  in /GCBANK/
-          with Store/Table at absolute adrs   160063041   165388151
-                                        HEX     98A5E41     9DB9F77
-                                        HEX    FFAEBD12           0
-                              relative adrs    -5325550           0
+          with Store/Table at absolute adrs   169611885   174978843
+                                        HEX     A1C126D     A6DF71B
+                                        HEX    FFAE1982           0
+                              relative adrs    -5367422           0
           with     1 Str. in     2 Links in   5300 Low words in 4999970 words.
           This store has a fence of   16 words.
 

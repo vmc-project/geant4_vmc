@@ -1,16 +1,6 @@
-   ------------------------------------------------------------------
-  | Welcome to ROOT 6.36.06                        https://root.cern |
-  | (c) 1995-2025, The ROOT Team; conception: R. Brun, F. Rademakers |
-  | Built for macosxarm64 on Dec 17 2025, 11:26:33                   |
-  | From tags/v6-36-06@v6-36-06                                      |
-  | With Apple clang version 17.0.0 (clang-1700.0.13.5)              |
-  | Try '.help'/'.?', '.demo', '.license', '.credits', '.quit'/'.q'  |
-   ------------------------------------------------------------------
-
-
 Processing load_g4.C...
 Loading Geant4 libraries (using geant4-config) ...
-36
+52
 Loading VGM libraries ... 
 Loading VMC library ...
 Loading g4root library ...
@@ -19,18 +9,18 @@ Processing test_E02.C("g4ConfigOld.C",kTRUE)...
 
 =============================================================
  Virtual Monte Carlo Library
- Version 2.1 ( 6 February 2025 )
+ Version 2.3 ( 22 December 2026 )
 =============================================================
 
 =============================================================
  Geant4 Virtual Monte Carlo 
- Version 6.8 ( 2 February 2026 )
+ Version 6.9 ( 22 December 2026 )
  WWW : http://root.cern.ch/drupal/content/geant4-vmc
 =============================================================
 
 
 **************************************************************
- Geant4 version Name: geant4-11-04    (5-December-2025)
+ Geant4 version Name: geant4-11-05-ref-00    (4-December-2026)
                        Copyright : Geant4 Collaboration
                       References : NIM A 506 (2003), 250-303
                                  : IEEE-TNS 53 (2006), 270-278
@@ -52,6 +42,7 @@ Geant4 has been created.
 #/mcMagField/stepperType HelixHeum
 #/mcMagField/printParameters
 #/tracking/verbose 1
+TMCRootManager::OpenFile: Example02.root
 Geometry will be defined via VMC
 Target is 5 cm of lead 
 There are 5 chambers in the tracker region. The chambers are 2 mm of Xenon gas
@@ -62,8 +53,7 @@ Instantiated 9 volume table entries
 G4 Stat: instantiated 8 logical volumes 
                       7 physical volumes
 Global field created with stepper DormandPrince745
-Global field created with stepper DormandPrince745
- G4ChordFinder: stepperDriverId: 2
+Global field created with stepper DormandPrince745 and driver Default
 
  hInelastic FTFP_BERT : threshold between BERT and FTFP is over the interval 
  for pions :   3 to 6 GeV
@@ -104,7 +94,6 @@ Min kinetic energy for tables                      100 eV
 Max kinetic energy for tables                      100 TeV
 Number of bins per decade of a table               7
 Verbose level                                      1
-Verbose level for worker thread                    0
 Bremsstrahlung energy threshold above which 
   primary e+- is added to the list of secondary    100 TeV
 Bremsstrahlung energy threshold above which primary
@@ -133,6 +122,7 @@ Use built-in Birks saturation                      0
 Build CSDA range enabled                           0
 Use cut as a final range enabled                   0
 Enable angular generator interface                 0
+Enable parallel initialisation of physics tables   0
 Max kinetic energy for CSDA tables                 1 GeV
 Max kinetic energy for NIEL computation            0 eV 
 Linear loss limit                                  0.01
@@ -276,6 +266,32 @@ CoulombScat:  for proton XStype:1 SubType=1 BuildTable=1
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
 
+msc:  for B-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for B-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=11.2532 MeV
+          BetheBloch : Emin=11.2532 MeV Emax=  100 TeV
+
+msc:  for D-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for D-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.98516 MeV
+          BetheBloch : Emin=3.98516 MeV Emax=  100 TeV
+
 msc:  for GenericIon  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -289,6 +305,19 @@ ionIoni:  for GenericIon  XStype:3  SubType=2
                Bragg : Emin=    0 eV  Emax=    2 MeV
           BetheBloch : Emin=    2 MeV Emax=  100 TeV
 
+msc:  for He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+ionIoni:  for He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.02
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
 msc:  for alpha  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             UrbanMsc : Emin=    0 eV  Emax=  100 TeV
@@ -301,6 +330,45 @@ ionIoni:  for alpha  XStype:3  SubType=2
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
             BraggIon : Emin=    0 eV  Emax=7.9452 MeV
           BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_He3  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_He3  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.9863 MeV
+          BetheBloch : Emin=5.9863 MeV Emax=  100 TeV
+
+msc:  for anti_alpha  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_alpha  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=7.9452 MeV
+          BetheBloch : Emin=7.9452 MeV Emax=  100 TeV
+
+msc:  for anti_deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for anti_proton  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -333,6 +401,32 @@ CoulombScat:  for anti_proton XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for anti_triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for anti_triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
+
+msc:  for deuteron  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for deuteron  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=3.99802 MeV
+          BetheBloch : Emin=3.99802 MeV Emax=  100 TeV
 
 msc:  for kaon+  SubType= 10
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
@@ -525,6 +619,32 @@ CoulombScat:  for pi- XStype:1 SubType=1 BuildTable=1
       ThetaMin(p) < Theta(degree) < 180, pLimit(GeV^1)= 0.139531
       ===== EM models for the G4Region  DefaultRegionForTheWorld ======
   eCoulombScattering : Emin=    0 eV  Emax=  100 TeV
+
+msc:  for sigma-  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for sigma-  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            ICRU73QO : Emin=    0 eV  Emax=2.55246 MeV
+          BetheBloch : Emin=2.55246 MeV Emax=  100 TeV
+
+msc:  for triton  SubType= 10
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+            UrbanMsc : Emin=    0 eV  Emax=  100 TeV
+          StepLim=Minimal Rfact=0.2 Gfact=2.5 Sfact=0.6 DispFlag:0 Skin=1 Llim=1 mm
+
+hIoni:  for triton  XStype:3  SubType=2
+      dE/dx and range tables from 100 eV  to 100 TeV in 84 bins
+      Lambda tables from threshold to 100 TeV, 7 bins/decade, spline: 1
+      StepFunction=(0.2, 0.1 mm), integ: 3, fluct: 1, linLossLim= 0.01
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+               Bragg : Emin=    0 eV  Emax=5.98743 MeV
+          BetheBloch : Emin=5.98743 MeV Emax=  100 TeV
 
 ====================================================================
                   HADRONIC PROCESSES SUMMARY (verbose level 1)
@@ -785,7 +905,7 @@ Use HETC submodel for pre-compound model            0
 Type of de-excitation inverse x-section             3
 Type of de-excitation factory                       Evaporation+GEM
 Number of de-excitation channels                    68
-Type of Fermi BreakUp model                         ModelVI
+Type of Fermi BreakUp model                         ModelAN
 Min excitation energy                               0.01 keV 
 Min energy per nucleon for multifragmentation       2e+05 MeV
 Level density (1/MeV)                               0.075
@@ -1075,7 +1195,7 @@ Number of daughters: 0
   trackID: 207  chamberNb: 2  energy deposit (keV): 10.2327  position (cm): (32.7147, -23.6501, -63.4898)
   trackID: 207  chamberNb: 2  energy deposit (keV): 9.36574  position (cm): (32.7151, -23.6413, -63.4834)
 Ex02MCStack Info  
-Total number of particles:   531
+Total number of particles:   535
 Number of primary particles: 1
 Track ID:  0
 TParticle: proton         p: 0.000000 0.000000 3.824870 Vertex: 0.000000e+00 0.000000e+00 -2.910000e+02    -1    -1
@@ -2533,1204 +2653,1224 @@ Mother:    gamma  with ID: 289
 Number of daughters: 3
 
 Track ID:  291
-TParticle: gamma          p: 0.000116 0.000018 -0.001909 Vertex: -1.934538e-01 2.316662e+00 -2.402524e+02   290    -1
+TParticle: gamma          p: 0.000085 -0.001119 -0.002296 Vertex: -1.934538e-01 2.316662e+00 -2.402524e+02   290    -1
 Mother:    e+  with ID: 290
-Number of daughters: 4
+Number of daughters: 2
 
 Track ID:  292
-TParticle: e-             p: -0.000091 0.000150 0.000421 Vertex: 3.357798e-01 2.280339e+00 -2.413978e+02   291    -1
+TParticle: e+             p: -0.000171 -0.000173 -0.000858 Vertex: -1.263734e-01 1.438188e+00 -2.420543e+02   291    -1
 Mother:    gamma  with ID: 291
-Number of daughters: 0
+Number of daughters: 2
 
 Track ID:  293
-TParticle: e-             p: 0.000202 -0.000304 -0.000758 Vertex: 2.584205e-01 2.190124e+00 -2.414629e+02   291    -1
-Mother:    gamma  with ID: 291
-Number of daughters: 0
+TParticle: gamma          p: -0.000196 -0.000259 -0.000395 Vertex: -1.269937e-01 1.437524e+00 -2.420574e+02   292    -1
+Mother:    e+  with ID: 292
+Number of daughters: 2
 
 Track ID:  294
-TParticle: e-             p: 0.000274 -0.000070 0.000135 Vertex: 1.589075e-01 2.226898e+00 -2.412835e+02   291    -1
-Mother:    gamma  with ID: 291
+TParticle: e-             p: 0.000133 0.000064 0.000286 Vertex: -1.946593e-01 1.380356e+00 -2.421649e+02   293    -1
+Mother:    gamma  with ID: 293
 Number of daughters: 0
 
 Track ID:  295
-TParticle: e-             p: -0.000509 0.000218 -0.001411 Vertex: -1.453595e-01 2.324260e+00 -2.410414e+02   291    -1
-Mother:    gamma  with ID: 291
+TParticle: e-             p: -0.000176 -0.000400 -0.000505 Vertex: -1.908987e-01 1.353312e+00 -2.421860e+02   293    -1
+Mother:    gamma  with ID: 293
 Number of daughters: 0
 
 Track ID:  296
-TParticle: gamma          p: -0.000176 -0.000919 -0.000212 Vertex: -1.934538e-01 2.316662e+00 -2.402524e+02   290    -1
-Mother:    e+  with ID: 290
-Number of daughters: 1
+TParticle: gamma          p: 0.000196 0.000259 0.000395 Vertex: -1.269937e-01 1.437524e+00 -2.420574e+02   292    -1
+Mother:    e+  with ID: 292
+Number of daughters: 3
 
 Track ID:  297
-TParticle: e-             p: 0.000153 -0.000349 -0.000439 Vertex: -2.836104e-01 1.846527e+00 -2.403609e+02   296    -1
+TParticle: e-             p: 0.000147 -0.000326 -0.000226 Vertex: 1.975437e-01 1.611371e+00 -2.414441e+02   296    -1
 Mother:    gamma  with ID: 296
 Number of daughters: 0
 
 Track ID:  298
+TParticle: e-             p: 0.000296 0.000356 0.000323 Vertex: 2.135643e-01 1.708682e+00 -2.414759e+02   296    -1
+Mother:    gamma  with ID: 296
+Number of daughters: 0
+
+Track ID:  299
+TParticle: e-             p: -0.000062 0.000128 -0.000003 Vertex: -4.494476e-03 1.598950e+00 -2.418110e+02   296    -1
+Mother:    gamma  with ID: 296
+Number of daughters: 0
+
+Track ID:  300
+TParticle: e-             p: 0.000319 -0.000873 -0.001101 Vertex: -1.263734e-01 1.438188e+00 -2.420543e+02   291    -1
+Mother:    gamma  with ID: 291
+Number of daughters: 0
+
+Track ID:  301
+TParticle: gamma          p: -0.000145 0.000219 0.000176 Vertex: -1.934538e-01 2.316662e+00 -2.402524e+02   290    -1
+Mother:    e+  with ID: 290
+Number of daughters: 0
+
+Track ID:  302
 TParticle: gamma          p: -0.000138 -0.000166 0.000392 Vertex: -6.752213e-02 2.338358e+00 -2.404431e+02   290    -1
 Mother:    e+  with ID: 290
 Number of daughters: 0
 
-Track ID:  299
+Track ID:  303
 TParticle: e-             p: -0.001825 0.019605 0.083969 Vertex: -5.614565e-02 2.346444e+00 -2.405185e+02   289    -1
 Mother:    gamma  with ID: 289
 Number of daughters: 15
 
-Track ID:  300
-TParticle: gamma          p: -0.000107 0.000134 0.000245 Vertex: 1.058977e+00 2.034098e+00 -2.440356e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 1
-
-Track ID:  301
-TParticle: e-             p: 0.000398 0.000295 0.000124 Vertex: 1.055525e+00 2.038443e+00 -2.440277e+02   300    -1
-Mother:    gamma  with ID: 300
-Number of daughters: 0
-
-Track ID:  302
-TParticle: gamma          p: 0.000498 -0.000026 -0.000049 Vertex: 1.003480e+00 2.053083e+00 -2.440250e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 1
-
-Track ID:  303
-TParticle: e-             p: 0.000672 -0.000107 -0.000517 Vertex: 1.114341e+00 2.047271e+00 -2.440359e+02   302    -1
-Mother:    gamma  with ID: 302
-Number of daughters: 0
-
 Track ID:  304
-TParticle: gamma          p: 0.000139 -0.000523 -0.000449 Vertex: 9.940467e-01 2.083341e+00 -2.439967e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 3
+TParticle: gamma          p: -0.000107 0.000134 0.000245 Vertex: 1.058977e+00 2.034098e+00 -2.440356e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 1
 
 Track ID:  305
-TParticle: e-             p: -0.000197 0.000093 0.000217 Vertex: 1.019493e+00 1.939966e+00 -2.441216e+02   304    -1
+TParticle: e-             p: 0.000398 0.000295 0.000124 Vertex: 1.055525e+00 2.038443e+00 -2.440277e+02   304    -1
 Mother:    gamma  with ID: 304
 Number of daughters: 0
 
 Track ID:  306
-TParticle: e-             p: -0.000177 -0.000180 0.000057 Vertex: 1.024360e+00 1.892294e+00 -2.441449e+02   304    -1
-Mother:    gamma  with ID: 304
-Number of daughters: 0
+TParticle: gamma          p: 0.000498 -0.000026 -0.000049 Vertex: 1.003480e+00 2.053083e+00 -2.440250e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 1
 
 Track ID:  307
-TParticle: e-             p: 0.000332 -0.000498 -0.000582 Vertex: 1.044208e+00 1.894852e+00 -2.441585e+02   304    -1
-Mother:    gamma  with ID: 304
+TParticle: e-             p: 0.000672 -0.000107 -0.000517 Vertex: 1.114341e+00 2.047271e+00 -2.440359e+02   306    -1
+Mother:    gamma  with ID: 306
 Number of daughters: 0
 
 Track ID:  308
-TParticle: gamma          p: 0.000178 -0.000155 0.000272 Vertex: 9.542969e-01 2.122875e+00 -2.440590e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 1
+TParticle: gamma          p: 0.000139 -0.000523 -0.000449 Vertex: 9.940467e-01 2.083341e+00 -2.439967e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 3
 
 Track ID:  309
-TParticle: e-             p: 0.000437 0.000149 0.000372 Vertex: 1.265946e+00 1.878751e+00 -2.435458e+02   308    -1
+TParticle: e-             p: -0.000197 0.000093 0.000217 Vertex: 1.019493e+00 1.939966e+00 -2.441216e+02   308    -1
 Mother:    gamma  with ID: 308
 Number of daughters: 0
 
 Track ID:  310
-TParticle: gamma          p: 0.001067 0.000574 0.001270 Vertex: 8.781494e-01 2.133241e+00 -2.441163e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 1
+TParticle: e-             p: -0.000177 -0.000180 0.000057 Vertex: 1.024360e+00 1.892294e+00 -2.441449e+02   308    -1
+Mother:    gamma  with ID: 308
+Number of daughters: 0
 
 Track ID:  311
-TParticle: e-             p: 0.001407 0.000371 0.001639 Vertex: 8.831404e-01 2.135928e+00 -2.441103e+02   310    -1
-Mother:    gamma  with ID: 310
+TParticle: e-             p: 0.000332 -0.000498 -0.000582 Vertex: 1.044208e+00 1.894852e+00 -2.441585e+02   308    -1
+Mother:    gamma  with ID: 308
 Number of daughters: 0
 
 Track ID:  312
-TParticle: gamma          p: -0.000708 0.000427 0.004302 Vertex: 8.765312e-01 2.131507e+00 -2.441403e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 2
+TParticle: gamma          p: 0.000178 -0.000155 0.000272 Vertex: 9.542969e-01 2.122875e+00 -2.440590e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 1
 
 Track ID:  313
-TParticle: e+             p: -0.001002 -0.000080 0.001898 Vertex: 7.270834e-01 2.221698e+00 -2.432320e+02   312    -1
+TParticle: e-             p: 0.000437 0.000149 0.000372 Vertex: 1.265946e+00 1.878751e+00 -2.435458e+02   312    -1
 Mother:    gamma  with ID: 312
-Number of daughters: 2
+Number of daughters: 0
 
 Track ID:  314
-TParticle: gamma          p: -0.000488 0.000135 0.000070 Vertex: 7.180257e-01 2.222947e+00 -2.432167e+02   313    -1
-Mother:    e+  with ID: 313
-Number of daughters: 2
+TParticle: gamma          p: 0.001067 0.000574 0.001270 Vertex: 8.781494e-01 2.133241e+00 -2.441163e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 1
 
 Track ID:  315
-TParticle: e-             p: 0.000238 0.000265 -0.000102 Vertex: 2.978335e-01 2.410466e+00 -2.431374e+02   314    -1
+TParticle: e-             p: 0.001407 0.000371 0.001639 Vertex: 8.831404e-01 2.135928e+00 -2.441103e+02   314    -1
 Mother:    gamma  with ID: 314
 Number of daughters: 0
 
 Track ID:  316
-TParticle: e-             p: -0.000632 -0.000012 0.000042 Vertex: 2.433173e-01 2.354632e+00 -2.431481e+02   314    -1
-Mother:    gamma  with ID: 314
-Number of daughters: 0
+TParticle: gamma          p: -0.000708 0.000427 0.004302 Vertex: 8.765312e-01 2.131507e+00 -2.441403e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 2
 
 Track ID:  317
-TParticle: gamma          p: 0.000488 -0.000135 -0.000070 Vertex: 7.180257e-01 2.222947e+00 -2.432167e+02   313    -1
-Mother:    e+  with ID: 313
-Number of daughters: 1
+TParticle: e+             p: -0.001002 -0.000080 0.001898 Vertex: 7.270834e-01 2.221698e+00 -2.432320e+02   316    -1
+Mother:    gamma  with ID: 316
+Number of daughters: 2
 
 Track ID:  318
-TParticle: e-             p: 0.000827 -0.000030 -0.000259 Vertex: 1.458611e+00 2.017507e+00 -2.433237e+02   317    -1
-Mother:    gamma  with ID: 317
-Number of daughters: 0
+TParticle: gamma          p: -0.000488 0.000135 0.000070 Vertex: 7.180257e-01 2.222947e+00 -2.432167e+02   317    -1
+Mother:    e+  with ID: 317
+Number of daughters: 2
 
 Track ID:  319
-TParticle: e-             p: 0.000010 0.000344 0.002084 Vertex: 7.270834e-01 2.221698e+00 -2.432320e+02   312    -1
-Mother:    gamma  with ID: 312
+TParticle: e-             p: 0.000238 0.000265 -0.000102 Vertex: 2.978335e-01 2.410466e+00 -2.431374e+02   318    -1
+Mother:    gamma  with ID: 318
 Number of daughters: 0
 
 Track ID:  320
-TParticle: gamma          p: 0.000105 -0.000009 0.001112 Vertex: 9.111216e-01 2.102196e+00 -2.443547e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 2
-
-Track ID:  321
-TParticle: e-             p: -0.000124 -0.000269 -0.000317 Vertex: 9.271395e-01 2.085800e+00 -2.436450e+02   320    -1
-Mother:    gamma  with ID: 320
+TParticle: e-             p: -0.000632 -0.000012 0.000042 Vertex: 2.433173e-01 2.354632e+00 -2.431481e+02   318    -1
+Mother:    gamma  with ID: 318
 Number of daughters: 0
 
+Track ID:  321
+TParticle: gamma          p: 0.000488 -0.000135 -0.000070 Vertex: 7.180257e-01 2.222947e+00 -2.432167e+02   317    -1
+Mother:    e+  with ID: 317
+Number of daughters: 1
+
 Track ID:  322
-TParticle: e-             p: 0.000310 0.000032 0.001244 Vertex: 9.812862e-01 2.096452e+00 -2.436102e+02   320    -1
-Mother:    gamma  with ID: 320
+TParticle: e-             p: 0.000827 -0.000030 -0.000259 Vertex: 1.458611e+00 2.017507e+00 -2.433237e+02   321    -1
+Mother:    gamma  with ID: 321
 Number of daughters: 0
 
 Track ID:  323
-TParticle: gamma          p: 0.000181 0.000082 0.000568 Vertex: 9.058926e-01 2.101280e+00 -2.443862e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 2
-
-Track ID:  324
-TParticle: e-             p: 0.000257 0.000109 0.000866 Vertex: 2.038621e+00 2.374403e+00 -2.430813e+02   323    -1
-Mother:    gamma  with ID: 323
+TParticle: e-             p: 0.000010 0.000344 0.002084 Vertex: 7.270834e-01 2.221698e+00 -2.432320e+02   316    -1
+Mother:    gamma  with ID: 316
 Number of daughters: 0
 
+Track ID:  324
+TParticle: gamma          p: 0.000105 -0.000009 0.001112 Vertex: 9.111216e-01 2.102196e+00 -2.443547e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 2
+
 Track ID:  325
-TParticle: e-             p: -0.000177 -0.000003 0.000161 Vertex: 9.145972e-01 2.105238e+00 -2.443588e+02   323    -1
-Mother:    gamma  with ID: 323
+TParticle: e-             p: -0.000124 -0.000269 -0.000317 Vertex: 9.271395e-01 2.085800e+00 -2.436450e+02   324    -1
+Mother:    gamma  with ID: 324
 Number of daughters: 0
 
 Track ID:  326
-TParticle: gamma          p: -0.000253 -0.000074 0.003627 Vertex: 8.581681e-01 2.106998e+00 -2.446375e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 2
+TParticle: e-             p: 0.000310 0.000032 0.001244 Vertex: 9.812862e-01 2.096452e+00 -2.436102e+02   324    -1
+Mother:    gamma  with ID: 324
+Number of daughters: 0
 
 Track ID:  327
-TParticle: e+             p: -0.000031 0.000341 0.001468 Vertex: 7.336217e-01 2.070779e+00 -2.428541e+02   326    -1
-Mother:    gamma  with ID: 326
+TParticle: gamma          p: 0.000181 0.000082 0.000568 Vertex: 9.058926e-01 2.101280e+00 -2.443862e+02   303    -1
+Mother:    e-  with ID: 303
 Number of daughters: 2
 
 Track ID:  328
-TParticle: gamma          p: -0.000371 0.000299 -0.000186 Vertex: 7.334268e-01 2.073086e+00 -2.428449e+02   327    -1
-Mother:    e+  with ID: 327
-Number of daughters: 2
+TParticle: e-             p: 0.000257 0.000109 0.000866 Vertex: 2.038621e+00 2.374403e+00 -2.430813e+02   327    -1
+Mother:    gamma  with ID: 327
+Number of daughters: 0
 
 Track ID:  329
-TParticle: e-             p: -0.000274 0.000406 0.000471 Vertex: 3.438484e-01 2.478585e+00 -2.429625e+02   328    -1
-Mother:    gamma  with ID: 328
+TParticle: e-             p: -0.000177 -0.000003 0.000161 Vertex: 9.145972e-01 2.105238e+00 -2.443588e+02   327    -1
+Mother:    gamma  with ID: 327
 Number of daughters: 0
 
 Track ID:  330
-TParticle: e-             p: -0.000161 -0.000068 -0.000249 Vertex: 4.404392e-01 2.309348e+00 -2.429919e+02   328    -1
-Mother:    gamma  with ID: 328
-Number of daughters: 0
+TParticle: gamma          p: -0.000253 -0.000074 0.003627 Vertex: 8.581681e-01 2.106998e+00 -2.446375e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 2
 
 Track ID:  331
-TParticle: gamma          p: 0.000371 -0.000299 0.000186 Vertex: 7.334268e-01 2.073086e+00 -2.428449e+02   327    -1
-Mother:    e+  with ID: 327
-Number of daughters: 1
+TParticle: e+             p: -0.000031 0.000341 0.001468 Vertex: 7.336217e-01 2.070779e+00 -2.428541e+02   330    -1
+Mother:    gamma  with ID: 330
+Number of daughters: 2
 
 Track ID:  332
-TParticle: e-             p: 0.000720 -0.000091 0.000290 Vertex: 1.109233e+00 1.770039e+00 -2.426565e+02   331    -1
-Mother:    gamma  with ID: 331
-Number of daughters: 0
+TParticle: gamma          p: -0.000371 0.000299 -0.000186 Vertex: 7.334268e-01 2.073086e+00 -2.428449e+02   331    -1
+Mother:    e+  with ID: 331
+Number of daughters: 2
 
 Track ID:  333
-TParticle: e-             p: -0.000392 -0.001740 0.000861 Vertex: 7.336217e-01 2.070779e+00 -2.428541e+02   326    -1
-Mother:    gamma  with ID: 326
+TParticle: e-             p: -0.000274 0.000406 0.000471 Vertex: 3.438484e-01 2.478585e+00 -2.429625e+02   332    -1
+Mother:    gamma  with ID: 332
 Number of daughters: 0
 
 Track ID:  334
-TParticle: gamma          p: -0.000557 -0.000147 0.002865 Vertex: 8.592550e-01 2.107518e+00 -2.446467e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 1
-
-Track ID:  335
-TParticle: e-             p: -0.000578 -0.000700 0.002635 Vertex: 8.269044e-01 2.098980e+00 -2.444803e+02   334    -1
-Mother:    gamma  with ID: 334
+TParticle: e-             p: -0.000161 -0.000068 -0.000249 Vertex: 4.404392e-01 2.309348e+00 -2.429919e+02   332    -1
+Mother:    gamma  with ID: 332
 Number of daughters: 0
 
+Track ID:  335
+TParticle: gamma          p: 0.000371 -0.000299 0.000186 Vertex: 7.334268e-01 2.073086e+00 -2.428449e+02   331    -1
+Mother:    e+  with ID: 331
+Number of daughters: 1
+
 Track ID:  336
-TParticle: gamma          p: -0.000442 0.000032 0.002230 Vertex: 8.653695e-01 2.109938e+00 -2.446889e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 3
+TParticle: e-             p: 0.000720 -0.000091 0.000290 Vertex: 1.109233e+00 1.770039e+00 -2.426565e+02   335    -1
+Mother:    gamma  with ID: 335
+Number of daughters: 0
 
 Track ID:  337
-TParticle: e+             p: -0.000328 0.000093 0.001215 Vertex: 6.757104e-01 2.191204e+00 -2.440916e+02   336    -1
-Mother:    gamma  with ID: 336
-Number of daughters: 2
+TParticle: e-             p: -0.000392 -0.001740 0.000861 Vertex: 7.336217e-01 2.070779e+00 -2.428541e+02   330    -1
+Mother:    gamma  with ID: 330
+Number of daughters: 0
 
 Track ID:  338
-TParticle: gamma          p: 0.000172 -0.000242 0.000416 Vertex: 6.739700e-01 2.191802e+00 -2.440851e+02   337    -1
-Mother:    e+  with ID: 337
+TParticle: gamma          p: -0.000557 -0.000147 0.002865 Vertex: 8.592550e-01 2.107518e+00 -2.446467e+02   303    -1
+Mother:    e-  with ID: 303
 Number of daughters: 1
 
 Track ID:  339
-TParticle: e-             p: 0.000330 -0.000497 0.000506 Vertex: 6.893015e-01 2.170266e+00 -2.440481e+02   338    -1
+TParticle: e-             p: -0.000578 -0.000700 0.002635 Vertex: 8.269044e-01 2.098980e+00 -2.444803e+02   338    -1
 Mother:    gamma  with ID: 338
 Number of daughters: 0
 
 Track ID:  340
-TParticle: gamma          p: -0.000172 0.000242 -0.000416 Vertex: 6.739700e-01 2.191802e+00 -2.440851e+02   337    -1
-Mother:    e+  with ID: 337
-Number of daughters: 0
+TParticle: gamma          p: -0.000442 0.000032 0.002230 Vertex: 8.653695e-01 2.109938e+00 -2.446889e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 3
 
 Track ID:  341
-TParticle: e-             p: -0.000329 0.000314 0.000303 Vertex: 6.757104e-01 2.191204e+00 -2.440916e+02   336    -1
-Mother:    gamma  with ID: 336
-Number of daughters: 0
+TParticle: e+             p: -0.000328 0.000093 0.001215 Vertex: 6.757104e-01 2.191204e+00 -2.440916e+02   340    -1
+Mother:    gamma  with ID: 340
+Number of daughters: 2
 
 Track ID:  342
-TParticle: e-             p: 0.000228 -0.000280 0.000254 Vertex: 8.472395e-01 2.111262e+00 -2.445975e+02   336    -1
-Mother:    gamma  with ID: 336
-Number of daughters: 0
-
-Track ID:  343
-TParticle: gamma          p: -0.000195 0.000658 0.002327 Vertex: 9.041907e-01 2.083565e+00 -2.448575e+02   299    -1
-Mother:    e-  with ID: 299
+TParticle: gamma          p: 0.000172 -0.000242 0.000416 Vertex: 6.739700e-01 2.191802e+00 -2.440851e+02   341    -1
+Mother:    e+  with ID: 341
 Number of daughters: 1
 
+Track ID:  343
+TParticle: e-             p: 0.000330 -0.000497 0.000506 Vertex: 6.893015e-01 2.170266e+00 -2.440481e+02   342    -1
+Mother:    gamma  with ID: 342
+Number of daughters: 0
+
 Track ID:  344
-TParticle: e-             p: -0.000113 -0.000417 0.000588 Vertex: 8.785333e-01 2.170189e+00 -2.445511e+02   343    -1
-Mother:    gamma  with ID: 343
+TParticle: gamma          p: -0.000172 0.000242 -0.000416 Vertex: 6.739700e-01 2.191802e+00 -2.440851e+02   341    -1
+Mother:    e+  with ID: 341
 Number of daughters: 0
 
 Track ID:  345
-TParticle: gamma          p: -0.000027 0.000929 0.002269 Vertex: 9.079776e-01 2.064852e+00 -2.449174e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 2
+TParticle: e-             p: -0.000329 0.000314 0.000303 Vertex: 6.757104e-01 2.191204e+00 -2.440916e+02   340    -1
+Mother:    gamma  with ID: 340
+Number of daughters: 0
 
 Track ID:  346
-TParticle: e-             p: 0.000155 0.000842 0.001954 Vertex: 8.293128e-01 2.338619e+00 -2.443926e+02   345    -1
-Mother:    gamma  with ID: 345
+TParticle: e-             p: 0.000228 -0.000280 0.000254 Vertex: 8.472395e-01 2.111262e+00 -2.445975e+02   340    -1
+Mother:    gamma  with ID: 340
 Number of daughters: 0
 
 Track ID:  347
-TParticle: e-             p: 0.000340 -0.000147 0.000322 Vertex: 9.066207e-01 2.111772e+00 -2.448028e+02   345    -1
-Mother:    gamma  with ID: 345
-Number of daughters: 0
+TParticle: gamma          p: -0.000195 0.000658 0.002327 Vertex: 9.041907e-01 2.083565e+00 -2.448575e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 1
 
 Track ID:  348
-TParticle: gamma          p: 0.000039 0.000052 0.005770 Vertex: -7.725269e-02 2.382318e+00 -2.401783e+02   299    -1
-Mother:    e-  with ID: 299
-Number of daughters: 2
+TParticle: e-             p: -0.000113 -0.000417 0.000588 Vertex: 8.785333e-01 2.170189e+00 -2.445511e+02   347    -1
+Mother:    gamma  with ID: 347
+Number of daughters: 0
 
 Track ID:  349
-TParticle: e+             p: -0.000850 -0.001074 0.000014 Vertex: -7.616323e-02 2.383757e+00 -2.400174e+02   348    -1
-Mother:    gamma  with ID: 348
+TParticle: gamma          p: -0.000027 0.000929 0.002269 Vertex: 9.079776e-01 2.064852e+00 -2.449174e+02   303    -1
+Mother:    e-  with ID: 303
 Number of daughters: 2
 
 Track ID:  350
-TParticle: gamma          p: 0.000351 0.000361 -0.000089 Vertex: -9.658530e-02 2.374121e+00 -2.400333e+02   349    -1
-Mother:    e+  with ID: 349
+TParticle: e-             p: 0.000155 0.000842 0.001954 Vertex: 8.293128e-01 2.338619e+00 -2.443926e+02   349    -1
+Mother:    gamma  with ID: 349
 Number of daughters: 0
 
 Track ID:  351
-TParticle: gamma          p: -0.000351 -0.000361 0.000089 Vertex: -9.658530e-02 2.374121e+00 -2.400333e+02   349    -1
-Mother:    e+  with ID: 349
-Number of daughters: 1
+TParticle: e-             p: 0.000340 -0.000147 0.000322 Vertex: 9.066207e-01 2.111772e+00 -2.448028e+02   349    -1
+Mother:    gamma  with ID: 349
+Number of daughters: 0
 
 Track ID:  352
-TParticle: e-             p: -0.000061 0.000028 0.000141 Vertex: -7.805606e+01 -7.783537e+01 -2.202388e+02   351    -1
-Mother:    gamma  with ID: 351
-Number of daughters: 0
+TParticle: gamma          p: 0.000039 0.000052 0.005770 Vertex: -7.725269e-02 2.382318e+00 -2.401783e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 2
 
 Track ID:  353
-TParticle: e-             p: 0.000404 0.000512 0.004228 Vertex: -7.616323e-02 2.383757e+00 -2.400174e+02   348    -1
-Mother:    gamma  with ID: 348
-Number of daughters: 0
+TParticle: e+             p: -0.000850 -0.001074 0.000014 Vertex: -7.616323e-02 2.383757e+00 -2.400174e+02   352    -1
+Mother:    gamma  with ID: 352
+Number of daughters: 2
 
 Track ID:  354
-TParticle: gamma          p: -0.002044 0.002641 0.022302 Vertex: -6.958122e-02 2.378290e+00 -2.403627e+02   299    -1
-Mother:    e-  with ID: 299
+TParticle: gamma          p: 0.000351 0.000361 -0.000089 Vertex: -9.658530e-02 2.374121e+00 -2.400333e+02   353    -1
+Mother:    e+  with ID: 353
 Number of daughters: 0
 
 Track ID:  355
+TParticle: gamma          p: -0.000351 -0.000361 0.000089 Vertex: -9.658530e-02 2.374121e+00 -2.400333e+02   353    -1
+Mother:    e+  with ID: 353
+Number of daughters: 1
+
+Track ID:  356
+TParticle: e-             p: -0.000061 0.000028 0.000141 Vertex: -7.805606e+01 -7.783537e+01 -2.202388e+02   355    -1
+Mother:    gamma  with ID: 355
+Number of daughters: 0
+
+Track ID:  357
+TParticle: e-             p: 0.000404 0.000512 0.004228 Vertex: -7.616323e-02 2.383757e+00 -2.400174e+02   352    -1
+Mother:    gamma  with ID: 352
+Number of daughters: 0
+
+Track ID:  358
+TParticle: gamma          p: -0.002044 0.002641 0.022302 Vertex: -6.958122e-02 2.378290e+00 -2.403627e+02   303    -1
+Mother:    e-  with ID: 303
+Number of daughters: 0
+
+Track ID:  359
 TParticle: gamma          p: -0.000205 0.002727 0.011503 Vertex: -3.005745e-02 2.074278e+00 -2.416763e+02   174    -1
 Mother:    e-  with ID: 174
 Number of daughters: 2
 
-Track ID:  356
-TParticle: e+             p: -0.000581 0.000083 0.003371 Vertex: -5.036938e-02 2.344054e+00 -2.405385e+02   355    -1
-Mother:    gamma  with ID: 355
-Number of daughters: 3
-
-Track ID:  357
-TParticle: gamma          p: -0.000381 -0.000326 -0.000099 Vertex: -5.074531e-02 2.348480e+00 -2.404882e+02   356    -1
-Mother:    e+  with ID: 356
-Number of daughters: 3
-
-Track ID:  358
-TParticle: e-             p: -0.000420 0.000144 -0.000406 Vertex: -4.360968e-01 2.194759e+00 -2.409459e+02   357    -1
-Mother:    gamma  with ID: 357
-Number of daughters: 0
-
-Track ID:  359
-TParticle: e-             p: 0.000073 0.000055 -0.000135 Vertex: -3.089098e-01 2.253604e+00 -2.408658e+02   357    -1
-Mother:    gamma  with ID: 357
-Number of daughters: 0
-
 Track ID:  360
-TParticle: e-             p: -0.000165 -0.000247 0.000218 Vertex: -5.244732e-02 2.347026e+00 -2.404887e+02   357    -1
-Mother:    gamma  with ID: 357
-Number of daughters: 0
+TParticle: e+             p: -0.000581 0.000083 0.003371 Vertex: -5.036938e-02 2.344054e+00 -2.405385e+02   359    -1
+Mother:    gamma  with ID: 359
+Number of daughters: 3
 
 Track ID:  361
-TParticle: gamma          p: 0.000381 0.000326 0.000099 Vertex: -5.074531e-02 2.348480e+00 -2.404882e+02   356    -1
-Mother:    e+  with ID: 356
-Number of daughters: 2
+TParticle: gamma          p: -0.000381 -0.000326 -0.000099 Vertex: -5.074531e-02 2.348480e+00 -2.404882e+02   360    -1
+Mother:    e+  with ID: 360
+Number of daughters: 3
 
 Track ID:  362
-TParticle: e-             p: 0.000070 -0.000155 -0.000287 Vertex: 9.927087e-02 2.456108e+00 -2.404560e+02   361    -1
+TParticle: e-             p: -0.000420 0.000144 -0.000406 Vertex: -4.360968e-01 2.194759e+00 -2.409459e+02   361    -1
 Mother:    gamma  with ID: 361
 Number of daughters: 0
 
 Track ID:  363
-TParticle: e-             p: 0.000397 0.000503 0.000157 Vertex: 1.012457e-01 2.478297e+00 -2.404487e+02   361    -1
+TParticle: e-             p: 0.000073 0.000055 -0.000135 Vertex: -3.089098e-01 2.253604e+00 -2.408658e+02   361    -1
 Mother:    gamma  with ID: 361
 Number of daughters: 0
 
 Track ID:  364
-TParticle: gamma          p: -0.000059 0.000074 0.000419 Vertex: -5.471441e-02 2.345236e+00 -2.405133e+02   356    -1
-Mother:    e+  with ID: 356
-Number of daughters: 1
+TParticle: e-             p: -0.000165 -0.000247 0.000218 Vertex: -5.244732e-02 2.347026e+00 -2.404887e+02   361    -1
+Mother:    gamma  with ID: 361
+Number of daughters: 0
 
 Track ID:  365
-TParticle: e-             p: -0.000440 0.000050 0.000647 Vertex: -7.121142e-02 2.365801e+00 -2.403965e+02   364    -1
-Mother:    gamma  with ID: 364
-Number of daughters: 0
+TParticle: gamma          p: 0.000381 0.000326 0.000099 Vertex: -5.074531e-02 2.348480e+00 -2.404882e+02   360    -1
+Mother:    e+  with ID: 360
+Number of daughters: 2
 
 Track ID:  366
-TParticle: e-             p: 0.001656 0.004125 0.007066 Vertex: -5.036938e-02 2.344054e+00 -2.405385e+02   355    -1
-Mother:    gamma  with ID: 355
-Number of daughters: 1
-
-Track ID:  367
-TParticle: gamma          p: -0.001456 -0.001493 -0.000075 Vertex: -2.339374e-02 2.475644e+00 -2.404875e+02   366    -1
-Mother:    e-  with ID: 366
-Number of daughters: 2
-
-Track ID:  368
-TParticle: e+             p: -0.000114 -0.000101 -0.000400 Vertex: -7.598680e-01 1.720534e+00 -2.405254e+02   367    -1
-Mother:    gamma  with ID: 367
-Number of daughters: 2
-
-Track ID:  369
-TParticle: gamma          p: -0.000419 0.000149 0.000251 Vertex: -7.600101e-01 1.720407e+00 -2.405259e+02   368    -1
-Mother:    e+  with ID: 368
-Number of daughters: 1
-
-Track ID:  370
-TParticle: e-             p: -0.000581 -0.000642 0.000034 Vertex: -1.629841e+00 2.030183e+00 -2.400048e+02   369    -1
-Mother:    gamma  with ID: 369
+TParticle: e-             p: 0.000070 -0.000155 -0.000287 Vertex: 9.927087e-02 2.456108e+00 -2.404560e+02   365    -1
+Mother:    gamma  with ID: 365
 Number of daughters: 0
 
+Track ID:  367
+TParticle: e-             p: 0.000397 0.000503 0.000157 Vertex: 1.012457e-01 2.478297e+00 -2.404487e+02   365    -1
+Mother:    gamma  with ID: 365
+Number of daughters: 0
+
+Track ID:  368
+TParticle: gamma          p: -0.000059 0.000074 0.000419 Vertex: -5.471441e-02 2.345236e+00 -2.405133e+02   360    -1
+Mother:    e+  with ID: 360
+Number of daughters: 1
+
+Track ID:  369
+TParticle: e-             p: -0.000440 0.000050 0.000647 Vertex: -7.121142e-02 2.365801e+00 -2.403965e+02   368    -1
+Mother:    gamma  with ID: 368
+Number of daughters: 0
+
+Track ID:  370
+TParticle: e-             p: 0.001656 0.004125 0.007066 Vertex: -5.036938e-02 2.344054e+00 -2.405385e+02   359    -1
+Mother:    gamma  with ID: 359
+Number of daughters: 1
+
 Track ID:  371
-TParticle: gamma          p: 0.000419 -0.000149 -0.000251 Vertex: -7.600101e-01 1.720407e+00 -2.405259e+02   368    -1
-Mother:    e+  with ID: 368
+TParticle: gamma          p: -0.001456 -0.001493 -0.000075 Vertex: -2.339374e-02 2.475644e+00 -2.404875e+02   370    -1
+Mother:    e-  with ID: 370
 Number of daughters: 2
 
 Track ID:  372
-TParticle: e-             p: 0.000023 -0.000649 -0.000088 Vertex: -1.188794e-01 1.091038e+00 -2.405764e+02   371    -1
+TParticle: e+             p: -0.000114 -0.000101 -0.000400 Vertex: -7.598680e-01 1.720534e+00 -2.405254e+02   371    -1
 Mother:    gamma  with ID: 371
-Number of daughters: 0
+Number of daughters: 2
 
 Track ID:  373
-TParticle: e-             p: 0.000149 0.000156 -0.000264 Vertex: -6.358248e-01 1.676181e+00 -2.406003e+02   371    -1
-Mother:    gamma  with ID: 371
-Number of daughters: 0
+TParticle: gamma          p: -0.000419 0.000149 0.000251 Vertex: -7.600101e-01 1.720407e+00 -2.405259e+02   372    -1
+Mother:    e+  with ID: 372
+Number of daughters: 1
 
 Track ID:  374
-TParticle: e-             p: -0.000871 -0.000912 0.000410 Vertex: -7.598680e-01 1.720534e+00 -2.405254e+02   367    -1
-Mother:    gamma  with ID: 367
+TParticle: e-             p: -0.000581 -0.000642 0.000034 Vertex: -1.629841e+00 2.030183e+00 -2.400048e+02   373    -1
+Mother:    gamma  with ID: 373
 Number of daughters: 0
 
 Track ID:  375
-TParticle: gamma          p: -0.000035 0.000382 0.001540 Vertex: -2.933172e-02 2.064853e+00 -2.417154e+02   174    -1
-Mother:    e-  with ID: 174
-Number of daughters: 1
+TParticle: gamma          p: 0.000419 -0.000149 -0.000251 Vertex: -7.600101e-01 1.720407e+00 -2.405259e+02   372    -1
+Mother:    e+  with ID: 372
+Number of daughters: 2
 
 Track ID:  376
-TParticle: e-             p: 0.000213 0.000472 0.001874 Vertex: -4.621811e-02 2.251225e+00 -2.409635e+02   375    -1
+TParticle: e-             p: 0.000023 -0.000649 -0.000088 Vertex: -1.188794e-01 1.091038e+00 -2.405764e+02   375    -1
 Mother:    gamma  with ID: 375
 Number of daughters: 0
 
 Track ID:  377
+TParticle: e-             p: 0.000149 0.000156 -0.000264 Vertex: -6.358248e-01 1.676181e+00 -2.406003e+02   375    -1
+Mother:    gamma  with ID: 375
+Number of daughters: 0
+
+Track ID:  378
+TParticle: e-             p: -0.000871 -0.000912 0.000410 Vertex: -7.598680e-01 1.720534e+00 -2.405254e+02   371    -1
+Mother:    gamma  with ID: 371
+Number of daughters: 0
+
+Track ID:  379
+TParticle: gamma          p: -0.000035 0.000382 0.001540 Vertex: -2.933172e-02 2.064853e+00 -2.417154e+02   174    -1
+Mother:    e-  with ID: 174
+Number of daughters: 1
+
+Track ID:  380
+TParticle: e-             p: 0.000213 0.000472 0.001874 Vertex: -4.621811e-02 2.251225e+00 -2.409635e+02   379    -1
+Mother:    gamma  with ID: 379
+Number of daughters: 0
+
+Track ID:  381
 TParticle: gamma          p: -0.000013 0.000092 0.000359 Vertex: -2.809407e-02 2.053409e+00 -2.417603e+02   174    -1
 Mother:    e-  with ID: 174
 Number of daughters: 2
 
-Track ID:  378
-TParticle: e-             p: -0.000430 0.000244 0.000241 Vertex: -6.035786e-02 2.273754e+00 -2.409035e+02   377    -1
-Mother:    gamma  with ID: 377
+Track ID:  382
+TParticle: e-             p: -0.000430 0.000244 0.000241 Vertex: -6.035786e-02 2.273754e+00 -2.409035e+02   381    -1
+Mother:    gamma  with ID: 381
 Number of daughters: 0
 
-Track ID:  379
-TParticle: e-             p: 0.000140 0.000144 0.000074 Vertex: -5.971807e-02 2.273969e+00 -2.409047e+02   377    -1
-Mother:    gamma  with ID: 377
+Track ID:  383
+TParticle: e-             p: 0.000140 0.000144 0.000074 Vertex: -5.971807e-02 2.273969e+00 -2.409047e+02   381    -1
+Mother:    gamma  with ID: 381
 Number of daughters: 0
 
-Track ID:  380
+Track ID:  384
 TParticle: gamma          p: -0.000187 0.001245 0.004344 Vertex: -2.627203e-02 2.041329e+00 -2.418041e+02   174    -1
 Mother:    e-  with ID: 174
 Number of daughters: 1
 
-Track ID:  381
-TParticle: e-             p: 0.000386 -0.000397 0.000888 Vertex: -5.973452e-02 2.263892e+00 -2.410274e+02   380    -1
-Mother:    gamma  with ID: 380
+Track ID:  385
+TParticle: e-             p: 0.000386 -0.000397 0.000888 Vertex: -5.973452e-02 2.263892e+00 -2.410274e+02   384    -1
+Mother:    gamma  with ID: 384
 Number of daughters: 0
 
-Track ID:  382
+Track ID:  386
 TParticle: gamma          p: -0.000054 0.000350 0.001227 Vertex: -2.566067e-02 2.037251e+00 -2.418185e+02   174    -1
 Mother:    e-  with ID: 174
 Number of daughters: 1
 
-Track ID:  383
-TParticle: e-             p: -0.000409 0.000000 0.001088 Vertex: -9.122817e-02 2.465789e+00 -2.403185e+02   382    -1
-Mother:    gamma  with ID: 382
-Number of daughters: 0
-
-Track ID:  384
-TParticle: gamma          p: 0.069195 0.093979 0.338719 Vertex: -8.961513e-04 1.841401e+00 -2.425582e+02    11    -1
-Mother:    pi0  with ID: 11
-Number of daughters: 2
-
-Track ID:  385
-TParticle: e+             p: 0.040860 0.054719 0.204597 Vertex: 1.418214e-01 2.035236e+00 -2.418596e+02   384    -1
-Mother:    gamma  with ID: 384
-Number of daughters: 15
-
-Track ID:  386
-TParticle: gamma          p: -0.000227 0.000336 -0.000311 Vertex: 2.264776e-01 1.885440e+00 -2.411567e+02   385    -1
-Mother:    e+  with ID: 385
-Number of daughters: 1
-
 Track ID:  387
-TParticle: e-             p: -0.000609 0.000359 -0.000334 Vertex: 2.877419e-02 2.177411e+00 -2.414272e+02   386    -1
+TParticle: e-             p: -0.000409 0.000000 0.001088 Vertex: -9.122817e-02 2.465789e+00 -2.403185e+02   386    -1
 Mother:    gamma  with ID: 386
 Number of daughters: 0
 
 Track ID:  388
-TParticle: gamma          p: 0.000227 -0.000336 0.000311 Vertex: 2.264776e-01 1.885440e+00 -2.411567e+02   385    -1
-Mother:    e+  with ID: 385
+TParticle: gamma          p: 0.069195 0.093979 0.338719 Vertex: -8.961513e-04 1.841401e+00 -2.425582e+02    11    -1
+Mother:    pi0  with ID: 11
 Number of daughters: 2
 
 Track ID:  389
-TParticle: e-             p: -0.000231 0.000040 -0.000219 Vertex: 6.062832e-01 1.561412e+00 -2.406544e+02   388    -1
+TParticle: e+             p: 0.040860 0.054719 0.204597 Vertex: 1.418214e-01 2.035236e+00 -2.418596e+02   388    -1
 Mother:    gamma  with ID: 388
-Number of daughters: 0
+Number of daughters: 15
 
 Track ID:  390
-TParticle: e-             p: 0.000251 -0.000509 0.000354 Vertex: 6.466612e-01 1.264908e+00 -2.405818e+02   388    -1
-Mother:    gamma  with ID: 388
-Number of daughters: 0
+TParticle: gamma          p: -0.000227 0.000336 -0.000311 Vertex: 2.264776e-01 1.885440e+00 -2.411567e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 1
 
 Track ID:  391
-TParticle: gamma          p: -0.000113 -0.000617 0.000088 Vertex: 2.424885e-01 1.922636e+00 -2.411664e+02   385    -1
-Mother:    e+  with ID: 385
-Number of daughters: 2
-
-Track ID:  392
-TParticle: e-             p: -0.000219 0.000247 0.000109 Vertex: 1.719007e-01 1.540315e+00 -2.411088e+02   391    -1
-Mother:    gamma  with ID: 391
+TParticle: e-             p: -0.000609 0.000359 -0.000334 Vertex: 2.877419e-02 2.177411e+00 -2.414272e+02   390    -1
+Mother:    gamma  with ID: 390
 Number of daughters: 0
 
+Track ID:  392
+TParticle: gamma          p: 0.000227 -0.000336 0.000311 Vertex: 2.264776e-01 1.885440e+00 -2.411567e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 2
+
 Track ID:  393
-TParticle: e-             p: -0.000132 -0.000789 -0.000002 Vertex: 1.713430e-01 1.535219e+00 -2.411115e+02   391    -1
-Mother:    gamma  with ID: 391
+TParticle: e-             p: -0.000231 0.000040 -0.000219 Vertex: 6.062832e-01 1.561412e+00 -2.406544e+02   392    -1
+Mother:    gamma  with ID: 392
 Number of daughters: 0
 
 Track ID:  394
-TParticle: gamma          p: -0.000072 -0.000650 -0.000271 Vertex: 2.368521e-01 2.112188e+00 -2.411032e+02   385    -1
-Mother:    e+  with ID: 385
-Number of daughters: 1
-
-Track ID:  395
-TParticle: e-             p: -0.000639 -0.000719 -0.000305 Vertex: 2.071869e-01 1.842702e+00 -2.412153e+02   394    -1
-Mother:    gamma  with ID: 394
+TParticle: e-             p: 0.000251 -0.000509 0.000354 Vertex: 6.466612e-01 1.264908e+00 -2.405818e+02   392    -1
+Mother:    gamma  with ID: 392
 Number of daughters: 0
 
-Track ID:  396
-TParticle: gamma          p: -0.000199 -0.000018 0.000250 Vertex: 2.561932e-01 2.119833e+00 -2.411286e+02   385    -1
-Mother:    e+  with ID: 385
+Track ID:  395
+TParticle: gamma          p: -0.000113 -0.000617 0.000088 Vertex: 2.424885e-01 1.922636e+00 -2.411664e+02   389    -1
+Mother:    e+  with ID: 389
 Number of daughters: 2
 
+Track ID:  396
+TParticle: e-             p: -0.000219 0.000247 0.000109 Vertex: 1.719007e-01 1.540315e+00 -2.411088e+02   395    -1
+Mother:    gamma  with ID: 395
+Number of daughters: 0
+
 Track ID:  397
-TParticle: e-             p: -0.000245 0.000423 -0.000215 Vertex: 4.478467e-02 2.105313e+00 -2.409615e+02   396    -1
-Mother:    gamma  with ID: 396
+TParticle: e-             p: -0.000132 -0.000789 -0.000002 Vertex: 1.713430e-01 1.535219e+00 -2.411115e+02   395    -1
+Mother:    gamma  with ID: 395
 Number of daughters: 0
 
 Track ID:  398
-TParticle: e-             p: 0.000018 -0.000015 0.000320 Vertex: 1.070319e-01 2.106299e+00 -2.409416e+02   396    -1
-Mother:    gamma  with ID: 396
-Number of daughters: 0
+TParticle: gamma          p: -0.000072 -0.000650 -0.000271 Vertex: 2.368521e-01 2.112188e+00 -2.411032e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 1
 
 Track ID:  399
-TParticle: gamma          p: 0.005934 0.010599 0.056521 Vertex: 2.659218e-01 2.152751e+00 -2.412661e+02   385    -1
-Mother:    e+  with ID: 385
-Number of daughters: 2
+TParticle: e-             p: -0.000639 -0.000719 -0.000305 Vertex: 2.071869e-01 1.842702e+00 -2.412153e+02   398    -1
+Mother:    gamma  with ID: 398
+Number of daughters: 0
 
 Track ID:  400
-TParticle: e+             p: 0.005922 0.006745 0.043581 Vertex: 3.715050e-01 2.341338e+00 -2.402604e+02   399    -1
-Mother:    gamma  with ID: 399
-Number of daughters: 14
+TParticle: gamma          p: -0.000199 -0.000018 0.000250 Vertex: 2.561932e-01 2.119833e+00 -2.411286e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 2
 
 Track ID:  401
-TParticle: e-             p: -0.000100 0.000172 -0.000406 Vertex: 2.850547e+02 1.238839e+01 -2.438950e+02   400    -1
-Mother:    e+  with ID: 400
+TParticle: e-             p: -0.000245 0.000423 -0.000215 Vertex: 4.478467e-02 2.105313e+00 -2.409615e+02   400    -1
+Mother:    gamma  with ID: 400
 Number of daughters: 0
 
 Track ID:  402
-TParticle: e-             p: -0.000117 -0.000119 -0.000009 Vertex: 2.148779e+02 1.174944e+01 -2.407175e+02   400    -1
-Mother:    e+  with ID: 400
+TParticle: e-             p: 0.000018 -0.000015 0.000320 Vertex: 1.070319e-01 2.106299e+00 -2.409416e+02   400    -1
+Mother:    gamma  with ID: 400
 Number of daughters: 0
 
 Track ID:  403
-TParticle: e-             p: -0.000164 0.000107 0.000023 Vertex: 2.045707e+02 9.441571e+00 -2.345880e+02   400    -1
-Mother:    e+  with ID: 400
-Number of daughters: 0
+TParticle: gamma          p: 0.005934 0.010599 0.056521 Vertex: 2.659218e-01 2.152751e+00 -2.412661e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 2
 
 Track ID:  404
-TParticle: e-             p: -0.000144 0.000020 0.000094 Vertex: 1.934285e+02 3.673126e+00 -2.415949e+02   400    -1
-Mother:    e+  with ID: 400
-Number of daughters: 0
+TParticle: e+             p: 0.005922 0.006745 0.043581 Vertex: 3.715050e-01 2.341338e+00 -2.402604e+02   403    -1
+Mother:    gamma  with ID: 403
+Number of daughters: 14
 
 Track ID:  405
-TParticle: e-             p: -0.000127 0.000060 -0.000002 Vertex: 1.894633e+02 9.981194e+00 -2.349720e+02   400    -1
-Mother:    e+  with ID: 400
+TParticle: e-             p: -0.000100 0.000172 -0.000406 Vertex: 2.850547e+02 1.238839e+01 -2.438950e+02   404    -1
+Mother:    e+  with ID: 404
 Number of daughters: 0
 
 Track ID:  406
-TParticle: e-             p: -0.000088 -0.000053 0.000183 Vertex: 1.806106e+02 4.624093e+00 -2.350317e+02   400    -1
-Mother:    e+  with ID: 400
+TParticle: e-             p: -0.000117 -0.000119 -0.000009 Vertex: 2.148779e+02 1.174944e+01 -2.407175e+02   404    -1
+Mother:    e+  with ID: 404
 Number of daughters: 0
 
 Track ID:  407
-TParticle: e-             p: -0.000041 0.000130 0.000012 Vertex: 1.726716e+02 2.684154e+00 -2.383136e+02   400    -1
-Mother:    e+  with ID: 400
+TParticle: e-             p: -0.000164 0.000107 0.000023 Vertex: 2.045707e+02 9.441571e+00 -2.345880e+02   404    -1
+Mother:    e+  with ID: 404
 Number of daughters: 0
 
 Track ID:  408
-TParticle: gamma          p: 0.000000 -0.000002 0.000000 Vertex: 1.568316e+02 6.605095e+00 -2.435174e+02   400    -1
-Mother:    e+  with ID: 400
-Number of daughters: 1
+TParticle: e-             p: -0.000144 0.000020 0.000094 Vertex: 1.934285e+02 3.673126e+00 -2.415949e+02   404    -1
+Mother:    e+  with ID: 404
+Number of daughters: 0
 
 Track ID:  409
-TParticle: e-             p: 0.000018 0.000007 0.000035 Vertex: 1.570004e+02 5.852771e+00 -2.434115e+02   408    -1
-Mother:    gamma  with ID: 408
+TParticle: e-             p: -0.000127 0.000060 -0.000002 Vertex: 1.894633e+02 9.981194e+00 -2.349720e+02   404    -1
+Mother:    e+  with ID: 404
 Number of daughters: 0
 
 Track ID:  410
-TParticle: e-             p: -0.000260 0.000122 0.000121 Vertex: 9.693583e+01 2.846708e+00 -2.373124e+02   400    -1
-Mother:    e+  with ID: 400
-Number of daughters: 1
+TParticle: e-             p: -0.000088 -0.000053 0.000183 Vertex: 1.806106e+02 4.624093e+00 -2.350317e+02   404    -1
+Mother:    e+  with ID: 404
+Number of daughters: 0
 
 Track ID:  411
-TParticle: e-             p: -0.000116 -0.000019 0.000115 Vertex: 9.356000e+01 3.850117e+00 -2.381504e+02   410    -1
-Mother:    e-  with ID: 410
+TParticle: e-             p: -0.000041 0.000130 0.000012 Vertex: 1.726716e+02 2.684154e+00 -2.383136e+02   404    -1
+Mother:    e+  with ID: 404
 Number of daughters: 0
 
 Track ID:  412
-TParticle: e-             p: -0.000435 0.000121 0.000436 Vertex: 8.154188e+01 2.566612e+00 -2.400829e+02   400    -1
-Mother:    e+  with ID: 400
+TParticle: gamma          p: 0.000000 -0.000002 0.000000 Vertex: 1.568316e+02 6.605095e+00 -2.435174e+02   404    -1
+Mother:    e+  with ID: 404
 Number of daughters: 1
 
 Track ID:  413
-TParticle: e-             p: -0.000031 0.000180 0.000180 Vertex: 6.104532e+01 2.658825e+00 -2.400109e+02   412    -1
-Mother:    e-  with ID: 412
+TParticle: e-             p: 0.000018 0.000007 0.000035 Vertex: 1.570004e+02 5.852771e+00 -2.434115e+02   412    -1
+Mother:    gamma  with ID: 412
 Number of daughters: 0
 
 Track ID:  414
-TParticle: e-             p: 0.000034 -0.000169 -0.000006 Vertex: 7.182800e+01 1.232132e+01 -2.397275e+02   400    -1
-Mother:    e+  with ID: 400
-Number of daughters: 0
+TParticle: e-             p: -0.000260 0.000122 0.000121 Vertex: 9.693583e+01 2.846708e+00 -2.373124e+02   404    -1
+Mother:    e+  with ID: 404
+Number of daughters: 1
 
 Track ID:  415
-TParticle: e-             p: -0.000104 -0.000075 0.000124 Vertex: 8.455362e+00 3.692840e+00 -2.362189e+02   400    -1
-Mother:    e+  with ID: 400
+TParticle: e-             p: -0.000116 -0.000019 0.000115 Vertex: 9.356000e+01 3.850117e+00 -2.381504e+02   414    -1
+Mother:    e-  with ID: 414
 Number of daughters: 0
 
 Track ID:  416
-TParticle: gamma          p: 0.000867 0.000876 0.008360 Vertex: 3.863992e-01 2.356695e+00 -2.400952e+02   400    -1
-Mother:    e+  with ID: 400
-Number of daughters: 0
+TParticle: e-             p: -0.000435 0.000121 0.000436 Vertex: 8.154188e+01 2.566612e+00 -2.400829e+02   404    -1
+Mother:    e+  with ID: 404
+Number of daughters: 1
 
 Track ID:  417
-TParticle: gamma          p: 0.000058 0.000181 0.000981 Vertex: 3.773730e-01 2.348680e+00 -2.401785e+02   400    -1
-Mother:    e+  with ID: 400
+TParticle: e-             p: -0.000031 0.000180 0.000180 Vertex: 6.104532e+01 2.658825e+00 -2.400109e+02   416    -1
+Mother:    e-  with ID: 416
 Number of daughters: 0
 
 Track ID:  418
-TParticle: e-             p: 0.000457 0.003359 0.012864 Vertex: 3.715050e-01 2.341338e+00 -2.402604e+02   399    -1
-Mother:    gamma  with ID: 399
-Number of daughters: 1
+TParticle: e-             p: 0.000034 -0.000169 -0.000006 Vertex: 7.182800e+01 1.232132e+01 -2.397275e+02   404    -1
+Mother:    e+  with ID: 404
+Number of daughters: 0
 
 Track ID:  419
-TParticle: gamma          p: 0.001972 0.004619 0.009336 Vertex: 3.800447e-01 2.355855e+00 -2.402241e+02   418    -1
-Mother:    e-  with ID: 418
+TParticle: e-             p: -0.000104 -0.000075 0.000124 Vertex: 8.455362e+00 3.692840e+00 -2.362189e+02   404    -1
+Mother:    e+  with ID: 404
 Number of daughters: 0
 
 Track ID:  420
-TParticle: gamma          p: 0.001240 0.002183 0.012266 Vertex: 2.652008e-01 2.151391e+00 -2.412732e+02   385    -1
-Mother:    e+  with ID: 385
+TParticle: gamma          p: 0.000867 0.000876 0.008360 Vertex: 3.863992e-01 2.356695e+00 -2.400952e+02   404    -1
+Mother:    e+  with ID: 404
 Number of daughters: 0
 
 Track ID:  421
-TParticle: gamma          p: 0.005492 0.003861 0.021867 Vertex: 2.261731e-01 2.112252e+00 -2.415059e+02   385    -1
-Mother:    e+  with ID: 385
+TParticle: gamma          p: 0.000058 0.000181 0.000981 Vertex: 3.773730e-01 2.348680e+00 -2.401785e+02   404    -1
+Mother:    e+  with ID: 404
 Number of daughters: 0
 
 Track ID:  422
-TParticle: gamma          p: 0.001853 0.001446 0.008441 Vertex: 2.250172e-01 2.111451e+00 -2.415109e+02   385    -1
-Mother:    e+  with ID: 385
-Number of daughters: 2
+TParticle: e-             p: 0.000457 0.003359 0.012864 Vertex: 3.715050e-01 2.341338e+00 -2.402604e+02   403    -1
+Mother:    gamma  with ID: 403
+Number of daughters: 1
 
 Track ID:  423
-TParticle: e-             p: -0.000145 -0.000524 0.000382 Vertex: 4.822458e-01 2.248874e+00 -2.402840e+02   422    -1
-Mother:    gamma  with ID: 422
+TParticle: gamma          p: 0.001972 0.004619 0.009336 Vertex: 3.800447e-01 2.355855e+00 -2.402241e+02   422    -1
+Mother:    e-  with ID: 422
 Number of daughters: 0
 
 Track ID:  424
-TParticle: e-             p: 0.001918 0.001856 0.008430 Vertex: 4.938570e-01 2.321256e+00 -2.402859e+02   422    -1
-Mother:    gamma  with ID: 422
-Number of daughters: 1
+TParticle: gamma          p: 0.001240 0.002183 0.012266 Vertex: 2.652008e-01 2.151391e+00 -2.412732e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 0
 
 Track ID:  425
-TParticle: gamma          p: -0.000807 0.000325 -0.000000 Vertex: 4.887037e-01 2.265677e+00 -2.401945e+02   424    -1
-Mother:    e-  with ID: 424
+TParticle: gamma          p: 0.005492 0.003861 0.021867 Vertex: 2.261731e-01 2.112252e+00 -2.415059e+02   389    -1
+Mother:    e+  with ID: 389
 Number of daughters: 0
 
 Track ID:  426
-TParticle: gamma          p: 0.009547 0.007685 0.037582 Vertex: 2.074721e-01 2.098100e+00 -2.415833e+02   385    -1
-Mother:    e+  with ID: 385
-Number of daughters: 0
+TParticle: gamma          p: 0.001853 0.001446 0.008441 Vertex: 2.250172e-01 2.111451e+00 -2.415109e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 2
 
 Track ID:  427
-TParticle: gamma          p: 0.008511 0.007033 0.032816 Vertex: 2.059097e-01 2.096795e+00 -2.415893e+02   385    -1
-Mother:    e+  with ID: 385
+TParticle: e-             p: -0.000145 -0.000524 0.000382 Vertex: 4.822458e-01 2.248874e+00 -2.402840e+02   426    -1
+Mother:    gamma  with ID: 426
 Number of daughters: 0
 
 Track ID:  428
-TParticle: gamma          p: 0.000187 0.000193 0.000887 Vertex: 1.940744e-01 2.085691e+00 -2.416395e+02   385    -1
-Mother:    e+  with ID: 385
+TParticle: e-             p: 0.001918 0.001856 0.008430 Vertex: 4.938570e-01 2.321256e+00 -2.402859e+02   426    -1
+Mother:    gamma  with ID: 426
 Number of daughters: 1
 
 Track ID:  429
-TParticle: e-             p: 0.000053 0.000510 0.000360 Vertex: 3.121316e-01 2.207144e+00 -2.410807e+02   428    -1
-Mother:    gamma  with ID: 428
+TParticle: gamma          p: -0.000807 0.000325 -0.000000 Vertex: 4.887037e-01 2.265677e+00 -2.401945e+02   428    -1
+Mother:    e-  with ID: 428
 Number of daughters: 0
 
 Track ID:  430
-TParticle: gamma          p: 0.000224 0.000215 0.000974 Vertex: 1.860706e-01 2.078163e+00 -2.416742e+02   385    -1
-Mother:    e+  with ID: 385
-Number of daughters: 1
+TParticle: gamma          p: 0.009547 0.007685 0.037582 Vertex: 2.074721e-01 2.098100e+00 -2.415833e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 0
 
 Track ID:  431
-TParticle: e-             p: 0.000567 0.001019 0.000685 Vertex: 2.302575e-01 2.120518e+00 -2.414824e+02   430    -1
-Mother:    gamma  with ID: 430
+TParticle: gamma          p: 0.008511 0.007033 0.032816 Vertex: 2.059097e-01 2.096795e+00 -2.415893e+02   389    -1
+Mother:    e+  with ID: 389
 Number of daughters: 0
 
 Track ID:  432
-TParticle: gamma          p: 0.000588 0.000536 0.002354 Vertex: 1.839087e-01 2.076163e+00 -2.416836e+02   385    -1
-Mother:    e+  with ID: 385
-Number of daughters: 2
+TParticle: gamma          p: 0.000187 0.000193 0.000887 Vertex: 1.940744e-01 2.085691e+00 -2.416395e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 1
 
 Track ID:  433
-TParticle: e-             p: 0.000292 -0.000673 0.000451 Vertex: 4.182764e-01 2.044748e+00 -2.403376e+02   432    -1
+TParticle: e-             p: 0.000053 0.000510 0.000360 Vertex: 3.121316e-01 2.207144e+00 -2.410807e+02   432    -1
 Mother:    gamma  with ID: 432
 Number of daughters: 0
 
 Track ID:  434
-TParticle: e-             p: 0.000511 0.001014 0.001138 Vertex: 3.841105e-01 2.258684e+00 -2.408815e+02   432    -1
-Mother:    gamma  with ID: 432
+TParticle: gamma          p: 0.000224 0.000215 0.000974 Vertex: 1.860706e-01 2.078163e+00 -2.416742e+02   389    -1
+Mother:    e+  with ID: 389
 Number of daughters: 1
 
 Track ID:  435
-TParticle: gamma          p: 0.000158 -0.000047 -0.000284 Vertex: 3.860068e-01 2.262398e+00 -2.408772e+02   434    -1
-Mother:    e-  with ID: 434
-Number of daughters: 1
-
-Track ID:  436
-TParticle: e-             p: 0.000408 -0.000368 -0.000031 Vertex: 4.557323e-01 2.241605e+00 -2.410026e+02   435    -1
-Mother:    gamma  with ID: 435
+TParticle: e-             p: 0.000567 0.001019 0.000685 Vertex: 2.302575e-01 2.120518e+00 -2.414824e+02   434    -1
+Mother:    gamma  with ID: 434
 Number of daughters: 0
 
+Track ID:  436
+TParticle: gamma          p: 0.000588 0.000536 0.002354 Vertex: 1.839087e-01 2.076163e+00 -2.416836e+02   389    -1
+Mother:    e+  with ID: 389
+Number of daughters: 2
+
 Track ID:  437
-TParticle: gamma          p: 0.000239 0.000216 0.001013 Vertex: 1.817597e-01 2.074202e+00 -2.416928e+02   385    -1
-Mother:    e+  with ID: 385
+TParticle: e-             p: 0.000292 -0.000673 0.000451 Vertex: 4.182764e-01 2.044748e+00 -2.403376e+02   436    -1
+Mother:    gamma  with ID: 436
 Number of daughters: 0
 
 Track ID:  438
-TParticle: e-             p: 0.027682 0.037740 0.134664 Vertex: 1.418214e-01 2.035236e+00 -2.418596e+02   384    -1
-Mother:    gamma  with ID: 384
-Number of daughters: 11
+TParticle: e-             p: 0.000511 0.001014 0.001138 Vertex: 3.841105e-01 2.258684e+00 -2.408815e+02   436    -1
+Mother:    gamma  with ID: 436
+Number of daughters: 1
 
 Track ID:  439
-TParticle: gamma          p: 0.000432 0.000374 0.000655 Vertex: 3.322039e-01 2.492395e+00 -2.408430e+02   438    -1
+TParticle: gamma          p: 0.000158 -0.000047 -0.000284 Vertex: 3.860068e-01 2.262398e+00 -2.408772e+02   438    -1
 Mother:    e-  with ID: 438
-Number of daughters: 0
+Number of daughters: 1
 
 Track ID:  440
-TParticle: gamma          p: 0.000648 0.000975 0.001089 Vertex: 3.100629e-01 2.467205e+00 -2.408703e+02   438    -1
-Mother:    e-  with ID: 438
+TParticle: e-             p: 0.000408 -0.000368 -0.000031 Vertex: 4.557323e-01 2.241605e+00 -2.410026e+02   439    -1
+Mother:    gamma  with ID: 439
 Number of daughters: 0
 
 Track ID:  441
-TParticle: gamma          p: -0.000080 0.000297 0.000578 Vertex: 3.036493e-01 2.385014e+00 -2.409628e+02   438    -1
-Mother:    e-  with ID: 438
-Number of daughters: 3
-
-Track ID:  442
-TParticle: e-             p: 0.000562 -0.000024 0.000409 Vertex: 9.339342e-01 2.254172e+00 -2.406848e+02   441    -1
-Mother:    gamma  with ID: 441
+TParticle: gamma          p: 0.000239 0.000216 0.001013 Vertex: 1.817597e-01 2.074202e+00 -2.416928e+02   389    -1
+Mother:    e+  with ID: 389
 Number of daughters: 0
 
+Track ID:  442
+TParticle: e-             p: 0.027682 0.037740 0.134664 Vertex: 1.418214e-01 2.035236e+00 -2.418596e+02   388    -1
+Mother:    gamma  with ID: 388
+Number of daughters: 11
+
 Track ID:  443
-TParticle: e-             p: -0.000063 0.000046 0.000175 Vertex: 3.278334e-01 2.402449e+00 -2.408897e+02   441    -1
-Mother:    gamma  with ID: 441
+TParticle: gamma          p: 0.000432 0.000374 0.000655 Vertex: 3.322039e-01 2.492395e+00 -2.408430e+02   442    -1
+Mother:    e-  with ID: 442
 Number of daughters: 0
 
 Track ID:  444
-TParticle: e-             p: -0.000356 0.000335 0.000288 Vertex: 2.978615e-01 2.406505e+00 -2.409211e+02   441    -1
-Mother:    gamma  with ID: 441
+TParticle: gamma          p: 0.000648 0.000975 0.001089 Vertex: 3.100629e-01 2.467205e+00 -2.408703e+02   442    -1
+Mother:    e-  with ID: 442
 Number of daughters: 0
 
 Track ID:  445
-TParticle: gamma          p: -0.000040 0.000203 0.000461 Vertex: 3.043896e-01 2.382925e+00 -2.409670e+02   438    -1
-Mother:    e-  with ID: 438
-Number of daughters: 0
+TParticle: gamma          p: -0.000080 0.000297 0.000578 Vertex: 3.036493e-01 2.385014e+00 -2.409628e+02   442    -1
+Mother:    e-  with ID: 442
+Number of daughters: 3
 
 Track ID:  446
-TParticle: gamma          p: 0.000116 0.000284 0.000440 Vertex: 3.546150e-01 2.227865e+00 -2.412200e+02   438    -1
-Mother:    e-  with ID: 438
+TParticle: e-             p: 0.000562 -0.000024 0.000409 Vertex: 9.339342e-01 2.254172e+00 -2.406848e+02   445    -1
+Mother:    gamma  with ID: 445
 Number of daughters: 0
 
 Track ID:  447
-TParticle: gamma          p: 0.008373 0.009286 0.027145 Vertex: 3.472946e-01 2.208781e+00 -2.412630e+02   438    -1
-Mother:    e-  with ID: 438
-Number of daughters: 2
+TParticle: e-             p: -0.000063 0.000046 0.000175 Vertex: 3.278334e-01 2.402449e+00 -2.408897e+02   445    -1
+Mother:    gamma  with ID: 445
+Number of daughters: 0
 
 Track ID:  448
-TParticle: e+             p: 0.007130 0.007749 0.023081 Vertex: 3.831565e-01 2.248550e+00 -2.411467e+02   447    -1
-Mother:    gamma  with ID: 447
-Number of daughters: 8
+TParticle: e-             p: -0.000356 0.000335 0.000288 Vertex: 2.978615e-01 2.406505e+00 -2.409211e+02   445    -1
+Mother:    gamma  with ID: 445
+Number of daughters: 0
 
 Track ID:  449
-TParticle: gamma          p: -0.000497 0.000101 0.000061 Vertex: 5.709201e-01 2.338888e+00 -2.408263e+02   448    -1
-Mother:    e+  with ID: 448
-Number of daughters: 1
+TParticle: gamma          p: -0.000040 0.000203 0.000461 Vertex: 3.043896e-01 2.382925e+00 -2.409670e+02   442    -1
+Mother:    e-  with ID: 442
+Number of daughters: 0
 
 Track ID:  450
-TParticle: e-             p: -0.000672 -0.000052 -0.000396 Vertex: 5.068316e-01 2.351944e+00 -2.408185e+02   449    -1
-Mother:    gamma  with ID: 449
+TParticle: gamma          p: 0.000116 0.000284 0.000440 Vertex: 3.546150e-01 2.227865e+00 -2.412200e+02   442    -1
+Mother:    e-  with ID: 442
 Number of daughters: 0
 
 Track ID:  451
-TParticle: gamma          p: 0.000497 -0.000101 -0.000061 Vertex: 5.709201e-01 2.338888e+00 -2.408263e+02   448    -1
-Mother:    e+  with ID: 448
-Number of daughters: 1
+TParticle: gamma          p: 0.008373 0.009286 0.027145 Vertex: 3.472946e-01 2.208781e+00 -2.412630e+02   442    -1
+Mother:    e-  with ID: 442
+Number of daughters: 2
 
 Track ID:  452
-TParticle: e-             p: 0.000784 0.000152 -0.000338 Vertex: 1.871989e+00 2.073839e+00 -2.409850e+02   451    -1
+TParticle: e+             p: 0.007130 0.007749 0.023081 Vertex: 3.831565e-01 2.248550e+00 -2.411467e+02   451    -1
 Mother:    gamma  with ID: 451
-Number of daughters: 0
+Number of daughters: 8
 
 Track ID:  453
-TParticle: gamma          p: 0.000646 0.000970 0.004874 Vertex: 4.980627e-01 2.384354e+00 -2.408778e+02   448    -1
-Mother:    e+  with ID: 448
-Number of daughters: 0
-
-Track ID:  454
-TParticle: gamma          p: 0.000073 0.000106 0.000285 Vertex: 4.970362e-01 2.381843e+00 -2.408869e+02   448    -1
-Mother:    e+  with ID: 448
+TParticle: gamma          p: -0.000497 0.000101 0.000061 Vertex: 5.709201e-01 2.338888e+00 -2.408263e+02   452    -1
+Mother:    e+  with ID: 452
 Number of daughters: 1
 
-Track ID:  455
-TParticle: e-             p: -0.000127 -0.000035 0.000197 Vertex: 5.194067e-01 2.414325e+00 -2.408001e+02   454    -1
-Mother:    gamma  with ID: 454
+Track ID:  454
+TParticle: e-             p: -0.000672 -0.000052 -0.000396 Vertex: 5.068316e-01 2.351944e+00 -2.408185e+02   453    -1
+Mother:    gamma  with ID: 453
 Number of daughters: 0
 
+Track ID:  455
+TParticle: gamma          p: 0.000497 -0.000101 -0.000061 Vertex: 5.709201e-01 2.338888e+00 -2.408263e+02   452    -1
+Mother:    e+  with ID: 452
+Number of daughters: 1
+
 Track ID:  456
-TParticle: gamma          p: -0.001337 0.002186 0.006242 Vertex: 4.967770e-01 2.368173e+00 -2.409253e+02   448    -1
-Mother:    e+  with ID: 448
-Number of daughters: 2
+TParticle: e-             p: 0.000784 0.000152 -0.000338 Vertex: 1.871989e+00 2.073839e+00 -2.409850e+02   455    -1
+Mother:    gamma  with ID: 455
+Number of daughters: 0
 
 Track ID:  457
-TParticle: e+             p: -0.000301 0.000964 0.002755 Vertex: 4.577795e-01 2.431925e+00 -2.407433e+02   456    -1
-Mother:    gamma  with ID: 456
-Number of daughters: 2
+TParticle: gamma          p: 0.000646 0.000970 0.004874 Vertex: 4.980627e-01 2.384354e+00 -2.408778e+02   452    -1
+Mother:    e+  with ID: 452
+Number of daughters: 0
 
 Track ID:  458
-TParticle: gamma          p: -0.000269 -0.000328 -0.000285 Vertex: 4.265843e-01 2.435836e+00 -2.406830e+02   457    -1
-Mother:    e+  with ID: 457
-Number of daughters: 2
+TParticle: gamma          p: 0.000073 0.000106 0.000285 Vertex: 4.970362e-01 2.381843e+00 -2.408869e+02   452    -1
+Mother:    e+  with ID: 452
+Number of daughters: 1
 
 Track ID:  459
-TParticle: e-             p: -0.000176 0.000042 0.000247 Vertex: -6.718657e-02 1.810476e+00 -2.412146e+02   458    -1
+TParticle: e-             p: -0.000127 -0.000035 0.000197 Vertex: 5.194067e-01 2.414325e+00 -2.408001e+02   458    -1
 Mother:    gamma  with ID: 458
 Number of daughters: 0
 
 Track ID:  460
-TParticle: e-             p: -0.000389 -0.000401 -0.000385 Vertex: -1.031630e-01 1.788703e+00 -2.412447e+02   458    -1
-Mother:    gamma  with ID: 458
-Number of daughters: 0
+TParticle: gamma          p: -0.001337 0.002186 0.006242 Vertex: 4.967770e-01 2.368173e+00 -2.409253e+02   452    -1
+Mother:    e+  with ID: 452
+Number of daughters: 2
 
 Track ID:  461
-TParticle: gamma          p: 0.000269 0.000328 0.000285 Vertex: 4.265843e-01 2.435836e+00 -2.406830e+02   457    -1
-Mother:    e+  with ID: 457
-Number of daughters: 0
+TParticle: e+             p: -0.000301 0.000964 0.002755 Vertex: 4.577795e-01 2.431925e+00 -2.407433e+02   460    -1
+Mother:    gamma  with ID: 460
+Number of daughters: 2
 
 Track ID:  462
-TParticle: e-             p: -0.001047 0.001185 0.003382 Vertex: 4.577795e-01 2.431925e+00 -2.407433e+02   456    -1
-Mother:    gamma  with ID: 456
-Number of daughters: 0
+TParticle: gamma          p: -0.000269 -0.000328 -0.000285 Vertex: 4.265843e-01 2.435836e+00 -2.406830e+02   461    -1
+Mother:    e+  with ID: 461
+Number of daughters: 2
 
 Track ID:  463
-TParticle: gamma          p: 0.000104 0.000090 0.000256 Vertex: 4.603444e-01 2.322277e+00 -2.409931e+02   448    -1
-Mother:    e+  with ID: 448
-Number of daughters: 1
+TParticle: e-             p: -0.000176 0.000042 0.000247 Vertex: -6.718657e-02 1.810476e+00 -2.412146e+02   462    -1
+Mother:    gamma  with ID: 462
+Number of daughters: 0
 
 Track ID:  464
-TParticle: e-             p: 0.000251 0.000018 0.000429 Vertex: 5.088095e-01 2.364046e+00 -2.408743e+02   463    -1
-Mother:    gamma  with ID: 463
+TParticle: e-             p: -0.000389 -0.000401 -0.000385 Vertex: -1.031630e-01 1.788703e+00 -2.412447e+02   462    -1
+Mother:    gamma  with ID: 462
 Number of daughters: 0
 
 Track ID:  465
-TParticle: gamma          p: 0.000086 0.000261 0.000701 Vertex: 4.544459e-01 2.312792e+00 -2.410132e+02   448    -1
-Mother:    e+  with ID: 448
-Number of daughters: 1
+TParticle: gamma          p: 0.000269 0.000328 0.000285 Vertex: 4.265843e-01 2.435836e+00 -2.406830e+02   461    -1
+Mother:    e+  with ID: 461
+Number of daughters: 0
 
 Track ID:  466
-TParticle: e-             p: 0.000153 0.000743 0.000738 Vertex: 4.852407e-01 2.406199e+00 -2.407620e+02   465    -1
-Mother:    gamma  with ID: 465
+TParticle: e-             p: -0.001047 0.001185 0.003382 Vertex: 4.577795e-01 2.431925e+00 -2.407433e+02   460    -1
+Mother:    gamma  with ID: 460
 Number of daughters: 0
 
 Track ID:  467
-TParticle: gamma          p: 0.000183 0.000275 0.000578 Vertex: 4.487229e-01 2.305164e+00 -2.410334e+02   448    -1
-Mother:    e+  with ID: 448
-Number of daughters: 0
+TParticle: gamma          p: 0.000104 0.000090 0.000256 Vertex: 4.603444e-01 2.322277e+00 -2.409931e+02   452    -1
+Mother:    e+  with ID: 452
+Number of daughters: 1
 
 Track ID:  468
-TParticle: e-             p: 0.000945 0.002745 0.003415 Vertex: 3.831565e-01 2.248550e+00 -2.411467e+02   447    -1
-Mother:    gamma  with ID: 447
-Number of daughters: 2
-
-Track ID:  469
-TParticle: gamma          p: -0.000170 0.000357 0.000124 Vertex: 3.849352e-01 2.278563e+00 -2.411117e+02   468    -1
-Mother:    e-  with ID: 468
+TParticle: e-             p: 0.000251 0.000018 0.000429 Vertex: 5.088095e-01 2.364046e+00 -2.408743e+02   467    -1
+Mother:    gamma  with ID: 467
 Number of daughters: 0
 
+Track ID:  469
+TParticle: gamma          p: 0.000086 0.000261 0.000701 Vertex: 4.544459e-01 2.312792e+00 -2.410132e+02   452    -1
+Mother:    e+  with ID: 452
+Number of daughters: 1
+
 Track ID:  470
-TParticle: gamma          p: -0.000218 0.000826 0.000476 Vertex: 3.878555e-01 2.261947e+00 -2.411295e+02   468    -1
-Mother:    e-  with ID: 468
+TParticle: e-             p: 0.000153 0.000743 0.000738 Vertex: 4.852407e-01 2.406199e+00 -2.407620e+02   469    -1
+Mother:    gamma  with ID: 469
 Number of daughters: 0
 
 Track ID:  471
-TParticle: gamma          p: 0.001483 0.000934 0.003366 Vertex: 3.134366e-01 2.180644e+00 -2.413406e+02   438    -1
-Mother:    e-  with ID: 438
-Number of daughters: 2
+TParticle: gamma          p: 0.000183 0.000275 0.000578 Vertex: 4.487229e-01 2.305164e+00 -2.410334e+02   452    -1
+Mother:    e+  with ID: 452
+Number of daughters: 0
 
 Track ID:  472
-TParticle: e+             p: 0.000778 0.001137 0.001075 Vertex: 4.504617e-01 2.266960e+00 -2.410295e+02   471    -1
-Mother:    gamma  with ID: 471
+TParticle: e-             p: 0.000945 0.002745 0.003415 Vertex: 3.831565e-01 2.248550e+00 -2.411467e+02   451    -1
+Mother:    gamma  with ID: 451
 Number of daughters: 2
 
 Track ID:  473
-TParticle: gamma          p: -0.000336 0.000344 -0.000172 Vertex: 4.559960e-01 2.275209e+00 -2.410221e+02   472    -1
-Mother:    e+  with ID: 472
+TParticle: gamma          p: -0.000170 0.000357 0.000124 Vertex: 3.849352e-01 2.278563e+00 -2.411117e+02   472    -1
+Mother:    e-  with ID: 472
 Number of daughters: 0
 
 Track ID:  474
-TParticle: gamma          p: 0.000336 -0.000344 0.000172 Vertex: 4.559960e-01 2.275209e+00 -2.410221e+02   472    -1
-Mother:    e+  with ID: 472
-Number of daughters: 2
+TParticle: gamma          p: -0.000218 0.000826 0.000476 Vertex: 3.878555e-01 2.261947e+00 -2.411295e+02   472    -1
+Mother:    e-  with ID: 472
+Number of daughters: 0
 
 Track ID:  475
-TParticle: e-             p: 0.000432 -0.000383 0.000458 Vertex: 9.225650e-01 1.711332e+00 -2.406443e+02   474    -1
-Mother:    gamma  with ID: 474
-Number of daughters: 0
+TParticle: gamma          p: 0.001483 0.000934 0.003366 Vertex: 3.134366e-01 2.180644e+00 -2.413406e+02   442    -1
+Mother:    e-  with ID: 442
+Number of daughters: 2
 
 Track ID:  476
-TParticle: e-             p: 0.000149 -0.000027 -0.000127 Vertex: 7.950358e-01 1.927823e+00 -2.408485e+02   474    -1
-Mother:    gamma  with ID: 474
-Number of daughters: 0
+TParticle: e+             p: 0.000778 0.001137 0.001075 Vertex: 4.504617e-01 2.266960e+00 -2.410295e+02   475    -1
+Mother:    gamma  with ID: 475
+Number of daughters: 2
 
 Track ID:  477
-TParticle: e-             p: 0.000496 -0.000329 0.001812 Vertex: 4.504617e-01 2.266960e+00 -2.410295e+02   471    -1
-Mother:    gamma  with ID: 471
+TParticle: gamma          p: -0.000336 0.000344 -0.000172 Vertex: 4.559960e-01 2.275209e+00 -2.410221e+02   476    -1
+Mother:    e+  with ID: 476
 Number of daughters: 0
 
 Track ID:  478
-TParticle: gamma          p: 0.013132 0.016036 0.056203 Vertex: 1.899780e-01 2.090840e+00 -2.416568e+02   438    -1
-Mother:    e-  with ID: 438
+TParticle: gamma          p: 0.000336 -0.000344 0.000172 Vertex: 4.559960e-01 2.275209e+00 -2.410221e+02   476    -1
+Mother:    e+  with ID: 476
 Number of daughters: 2
 
 Track ID:  479
-TParticle: e+             p: 0.006037 0.007633 0.025746 Vertex: 2.413262e-01 2.153543e+00 -2.414371e+02   478    -1
+TParticle: e-             p: 0.000432 -0.000383 0.000458 Vertex: 9.225650e-01 1.711332e+00 -2.406443e+02   478    -1
 Mother:    gamma  with ID: 478
-Number of daughters: 8
+Number of daughters: 0
 
 Track ID:  480
-TParticle: gamma          p: 0.000216 -0.000441 -0.000142 Vertex: 3.545777e-01 2.319099e+00 -2.410567e+02   479    -1
-Mother:    e+  with ID: 479
-Number of daughters: 2
+TParticle: e-             p: 0.000149 -0.000027 -0.000127 Vertex: 7.950358e-01 1.927823e+00 -2.408485e+02   478    -1
+Mother:    gamma  with ID: 478
+Number of daughters: 0
 
 Track ID:  481
-TParticle: e-             p: 0.000371 -0.000493 0.000261 Vertex: 1.084264e+00 1.716472e+00 -2.406286e+02   480    -1
-Mother:    gamma  with ID: 480
+TParticle: e-             p: 0.000496 -0.000329 0.001812 Vertex: 4.504617e-01 2.266960e+00 -2.410295e+02   475    -1
+Mother:    gamma  with ID: 475
 Number of daughters: 0
 
 Track ID:  482
-TParticle: e-             p: -0.000028 -0.000288 -0.000334 Vertex: 4.567503e-01 2.110401e+00 -2.411237e+02   480    -1
-Mother:    gamma  with ID: 480
-Number of daughters: 0
+TParticle: gamma          p: 0.013132 0.016036 0.056203 Vertex: 1.899780e-01 2.090840e+00 -2.416568e+02   442    -1
+Mother:    e-  with ID: 442
+Number of daughters: 2
 
 Track ID:  483
-TParticle: gamma          p: -0.000216 0.000441 0.000142 Vertex: 3.545777e-01 2.319099e+00 -2.410567e+02   479    -1
-Mother:    e+  with ID: 479
-Number of daughters: 1
+TParticle: e+             p: 0.006037 0.007633 0.025746 Vertex: 2.413262e-01 2.153543e+00 -2.414371e+02   482    -1
+Mother:    gamma  with ID: 482
+Number of daughters: 8
 
 Track ID:  484
-TParticle: e-             p: -0.000474 0.000553 0.000285 Vertex: 3.018639e-01 2.426772e+00 -2.410222e+02   483    -1
-Mother:    gamma  with ID: 483
-Number of daughters: 0
+TParticle: gamma          p: 0.000216 -0.000441 -0.000142 Vertex: 3.545777e-01 2.319099e+00 -2.410567e+02   483    -1
+Mother:    e+  with ID: 483
+Number of daughters: 2
 
 Track ID:  485
-TParticle: gamma          p: 0.000041 0.000803 0.000352 Vertex: 2.817586e-01 2.301725e+00 -2.410014e+02   479    -1
-Mother:    e+  with ID: 479
+TParticle: e-             p: 0.000371 -0.000493 0.000261 Vertex: 1.084264e+00 1.716472e+00 -2.406286e+02   484    -1
+Mother:    gamma  with ID: 484
 Number of daughters: 0
 
 Track ID:  486
-TParticle: gamma          p: -0.000744 0.001565 0.001257 Vertex: 2.593861e-01 2.202563e+00 -2.410344e+02   479    -1
-Mother:    e+  with ID: 479
+TParticle: e-             p: -0.000028 -0.000288 -0.000334 Vertex: 4.567503e-01 2.110401e+00 -2.411237e+02   484    -1
+Mother:    gamma  with ID: 484
 Number of daughters: 0
 
 Track ID:  487
-TParticle: gamma          p: 0.000076 0.000110 0.000351 Vertex: 2.497613e-01 2.168319e+00 -2.410870e+02   479    -1
-Mother:    e+  with ID: 479
+TParticle: gamma          p: -0.000216 0.000441 0.000142 Vertex: 3.545777e-01 2.319099e+00 -2.410567e+02   483    -1
+Mother:    e+  with ID: 483
 Number of daughters: 1
 
 Track ID:  488
-TParticle: e-             p: 0.000275 -0.000069 0.000662 Vertex: 2.704387e-01 2.198182e+00 -2.409919e+02   487    -1
+TParticle: e-             p: -0.000474 0.000553 0.000285 Vertex: 3.018639e-01 2.426772e+00 -2.410222e+02   487    -1
 Mother:    gamma  with ID: 487
 Number of daughters: 0
 
 Track ID:  489
-TParticle: gamma          p: -0.000081 0.000341 0.004238 Vertex: 2.470658e-01 2.165164e+00 -2.411043e+02   479    -1
-Mother:    e+  with ID: 479
+TParticle: gamma          p: 0.000041 0.000803 0.000352 Vertex: 2.817586e-01 2.301725e+00 -2.410014e+02   483    -1
+Mother:    e+  with ID: 483
 Number of daughters: 0
 
 Track ID:  490
-TParticle: gamma          p: 0.000037 0.000060 0.000543 Vertex: 2.589295e-01 2.184446e+00 -2.412358e+02   479    -1
-Mother:    e+  with ID: 479
-Number of daughters: 1
-
-Track ID:  491
-TParticle: e-             p: -0.000105 -0.000057 0.000817 Vertex: 2.686550e-01 2.200214e+00 -2.410932e+02   490    -1
-Mother:    gamma  with ID: 490
+TParticle: gamma          p: -0.000744 0.001565 0.001257 Vertex: 2.593861e-01 2.202563e+00 -2.410344e+02   483    -1
+Mother:    e+  with ID: 483
 Number of daughters: 0
 
+Track ID:  491
+TParticle: gamma          p: 0.000076 0.000110 0.000351 Vertex: 2.497613e-01 2.168319e+00 -2.410870e+02   483    -1
+Mother:    e+  with ID: 483
+Number of daughters: 1
+
 Track ID:  492
-TParticle: gamma          p: 0.001960 0.002367 0.005979 Vertex: 2.449424e-01 2.158189e+00 -2.414241e+02   479    -1
-Mother:    e+  with ID: 479
-Number of daughters: 2
+TParticle: e-             p: 0.000275 -0.000069 0.000662 Vertex: 2.704387e-01 2.198182e+00 -2.409919e+02   491    -1
+Mother:    gamma  with ID: 491
+Number of daughters: 0
 
 Track ID:  493
-TParticle: e+             p: 0.001621 0.002262 0.003214 Vertex: 4.720291e-01 2.432418e+00 -2.407313e+02   492    -1
-Mother:    gamma  with ID: 492
-Number of daughters: 2
+TParticle: gamma          p: -0.000081 0.000341 0.004238 Vertex: 2.470658e-01 2.165164e+00 -2.411043e+02   483    -1
+Mother:    e+  with ID: 483
+Number of daughters: 0
 
 Track ID:  494
-TParticle: gamma          p: 0.000187 -0.000310 -0.000361 Vertex: 5.753246e-01 2.441984e+00 -2.407463e+02   493    -1
-Mother:    e+  with ID: 493
-Number of daughters: 2
+TParticle: gamma          p: 0.000037 0.000060 0.000543 Vertex: 2.589295e-01 2.184446e+00 -2.412358e+02   483    -1
+Mother:    e+  with ID: 483
+Number of daughters: 1
 
 Track ID:  495
-TParticle: e-             p: 0.000021 -0.000583 0.000413 Vertex: 1.536263e+00 1.633745e+00 -2.422957e+02   494    -1
+TParticle: e-             p: -0.000105 -0.000057 0.000817 Vertex: 2.686550e-01 2.200214e+00 -2.410932e+02   494    -1
 Mother:    gamma  with ID: 494
 Number of daughters: 0
 
 Track ID:  496
-TParticle: e-             p: -0.000052 0.000135 -0.000196 Vertex: 1.226899e+00 1.934577e+00 -2.420225e+02   494    -1
-Mother:    gamma  with ID: 494
-Number of daughters: 0
+TParticle: gamma          p: 0.001960 0.002367 0.005979 Vertex: 2.449424e-01 2.158189e+00 -2.414241e+02   483    -1
+Mother:    e+  with ID: 483
+Number of daughters: 2
 
 Track ID:  497
-TParticle: gamma          p: -0.000187 0.000310 0.000361 Vertex: 5.753246e-01 2.441984e+00 -2.407463e+02   493    -1
-Mother:    e+  with ID: 493
-Number of daughters: 0
+TParticle: e+             p: 0.001621 0.002262 0.003214 Vertex: 4.720291e-01 2.432418e+00 -2.407313e+02   496    -1
+Mother:    gamma  with ID: 496
+Number of daughters: 2
 
 Track ID:  498
-TParticle: e-             p: 0.000521 0.000509 0.002273 Vertex: 4.720291e-01 2.432418e+00 -2.407313e+02   492    -1
-Mother:    gamma  with ID: 492
-Number of daughters: 0
+TParticle: gamma          p: 0.000187 -0.000310 -0.000361 Vertex: 5.753246e-01 2.441984e+00 -2.407463e+02   497    -1
+Mother:    e+  with ID: 497
+Number of daughters: 2
 
 Track ID:  499
-TParticle: e-             p: 0.007089 0.008163 0.030511 Vertex: 2.413262e-01 2.153543e+00 -2.414371e+02   478    -1
-Mother:    gamma  with ID: 478
-Number of daughters: 8
+TParticle: e-             p: 0.000021 -0.000583 0.000413 Vertex: 1.536263e+00 1.633745e+00 -2.422957e+02   498    -1
+Mother:    gamma  with ID: 498
+Number of daughters: 0
 
 Track ID:  500
-TParticle: gamma          p: -0.000196 0.000319 0.000315 Vertex: 6.323153e-01 2.238480e+00 -2.406184e+02   499    -1
-Mother:    e-  with ID: 499
-Number of daughters: 1
+TParticle: e-             p: -0.000052 0.000135 -0.000196 Vertex: 1.226899e+00 1.934577e+00 -2.420225e+02   498    -1
+Mother:    gamma  with ID: 498
+Number of daughters: 0
 
 Track ID:  501
-TParticle: e-             p: -0.000271 0.000419 0.000427 Vertex: -1.684357e+01 3.066204e+01 -2.126059e+02   500    -1
-Mother:    gamma  with ID: 500
-Number of daughters: 1
+TParticle: gamma          p: -0.000187 0.000310 0.000361 Vertex: 5.753246e-01 2.441984e+00 -2.407463e+02   497    -1
+Mother:    e+  with ID: 497
+Number of daughters: 0
 
 Track ID:  502
-TParticle: e-             p: 0.000078 -0.000096 0.000094 Vertex: -7.520156e+00 2.099386e+01 -2.145264e+02   501    -1
-Mother:    e-  with ID: 501
+TParticle: e-             p: 0.000521 0.000509 0.002273 Vertex: 4.720291e-01 2.432418e+00 -2.407313e+02   496    -1
+Mother:    gamma  with ID: 496
 Number of daughters: 0
 
 Track ID:  503
-TParticle: gamma          p: 0.001367 -0.004362 -0.000648 Vertex: 5.167849e-01 2.307905e+00 -2.407108e+02   499    -1
-Mother:    e-  with ID: 499
-Number of daughters: 0
+TParticle: e-             p: 0.007089 0.008163 0.030511 Vertex: 2.413262e-01 2.153543e+00 -2.414371e+02   482    -1
+Mother:    gamma  with ID: 482
+Number of daughters: 8
 
 Track ID:  504
-TParticle: gamma          p: -0.000310 -0.000654 0.000141 Vertex: 5.086108e-01 2.449739e+00 -2.407444e+02   499    -1
-Mother:    e-  with ID: 499
+TParticle: gamma          p: -0.000196 0.000319 0.000315 Vertex: 6.323153e-01 2.238480e+00 -2.406184e+02   503    -1
+Mother:    e-  with ID: 503
 Number of daughters: 1
 
 Track ID:  505
-TParticle: e-             p: -0.000936 -0.000190 0.000589 Vertex: 1.577842e-01 1.709708e+00 -2.405851e+02   504    -1
+TParticle: e-             p: -0.000271 0.000419 0.000427 Vertex: -1.684357e+01 3.066204e+01 -2.126059e+02   504    -1
 Mother:    gamma  with ID: 504
-Number of daughters: 0
+Number of daughters: 1
 
 Track ID:  506
-TParticle: gamma          p: 0.000321 0.000131 0.000315 Vertex: 4.750816e-01 2.440177e+00 -2.407905e+02   499    -1
-Mother:    e-  with ID: 499
+TParticle: e-             p: 0.000078 -0.000096 0.000094 Vertex: -7.520156e+00 2.099386e+01 -2.145264e+02   505    -1
+Mother:    e-  with ID: 505
 Number of daughters: 0
 
 Track ID:  507
-TParticle: gamma          p: 0.000718 -0.000023 0.000715 Vertex: 4.551007e-01 2.435648e+00 -2.408119e+02   499    -1
-Mother:    e-  with ID: 499
+TParticle: gamma          p: 0.001367 -0.004362 -0.000648 Vertex: 5.167849e-01 2.307905e+00 -2.407108e+02   503    -1
+Mother:    e-  with ID: 503
 Number of daughters: 0
 
 Track ID:  508
-TParticle: gamma          p: 0.001043 0.000067 0.000789 Vertex: 3.258860e-01 2.441199e+00 -2.409633e+02   499    -1
-Mother:    e-  with ID: 499
-Number of daughters: 0
-
-Track ID:  509
-TParticle: gamma          p: 0.000450 0.000070 0.000283 Vertex: 2.534249e-01 2.443816e+00 -2.410292e+02   499    -1
-Mother:    e-  with ID: 499
+TParticle: gamma          p: -0.000310 -0.000654 0.000141 Vertex: 5.086108e-01 2.449739e+00 -2.407444e+02   503    -1
+Mother:    e-  with ID: 503
 Number of daughters: 1
 
+Track ID:  509
+TParticle: e-             p: -0.000936 -0.000190 0.000589 Vertex: 1.577842e-01 1.709708e+00 -2.405851e+02   508    -1
+Mother:    gamma  with ID: 508
+Number of daughters: 0
+
 Track ID:  510
-TParticle: e-             p: 0.000799 -0.000004 0.000143 Vertex: 4.594004e-01 2.475757e+00 -2.408996e+02   509    -1
-Mother:    gamma  with ID: 509
+TParticle: gamma          p: 0.000321 0.000131 0.000315 Vertex: 4.750816e-01 2.440177e+00 -2.407905e+02   503    -1
+Mother:    e-  with ID: 503
 Number of daughters: 0
 
 Track ID:  511
-TParticle: gamma          p: -0.000120 0.000972 0.000453 Vertex: 2.297007e-01 2.228865e+00 -2.411490e+02   499    -1
-Mother:    e-  with ID: 499
-Number of daughters: 2
+TParticle: gamma          p: 0.000718 -0.000023 0.000715 Vertex: 4.551007e-01 2.435648e+00 -2.408119e+02   503    -1
+Mother:    e-  with ID: 503
+Number of daughters: 0
 
 Track ID:  512
-TParticle: e-             p: -0.000200 -0.000265 0.000222 Vertex: 5.119076e-02 1.852367e+00 -2.411636e+02   511    -1
-Mother:    gamma  with ID: 511
+TParticle: gamma          p: 0.001043 0.000067 0.000789 Vertex: 3.258860e-01 2.441199e+00 -2.409633e+02   503    -1
+Mother:    e-  with ID: 503
 Number of daughters: 0
 
 Track ID:  513
-TParticle: e-             p: -0.000027 0.001177 0.000464 Vertex: 2.282530e-01 2.240571e+00 -2.411436e+02   511    -1
-Mother:    gamma  with ID: 511
-Number of daughters: 0
+TParticle: gamma          p: 0.000450 0.000070 0.000283 Vertex: 2.534249e-01 2.443816e+00 -2.410292e+02   503    -1
+Mother:    e-  with ID: 503
+Number of daughters: 1
 
 Track ID:  514
-TParticle: gamma          p: 0.002983 0.003256 0.011640 Vertex: 1.782274e-01 2.076824e+00 -2.417049e+02   438    -1
-Mother:    e-  with ID: 438
+TParticle: e-             p: 0.000799 -0.000004 0.000143 Vertex: 4.594004e-01 2.475757e+00 -2.408996e+02   513    -1
+Mother:    gamma  with ID: 513
 Number of daughters: 0
 
 Track ID:  515
-TParticle: gamma          p: 0.000534 0.000523 0.002146 Vertex: 1.698447e-01 2.067135e+00 -2.417403e+02   438    -1
-Mother:    e-  with ID: 438
+TParticle: gamma          p: -0.000120 0.000972 0.000453 Vertex: 2.297007e-01 2.228865e+00 -2.411490e+02   503    -1
+Mother:    e-  with ID: 503
 Number of daughters: 2
 
 Track ID:  516
-TParticle: e+             p: -0.000018 0.000376 0.000833 Vertex: 3.224919e-01 2.216552e+00 -2.411271e+02   515    -1
+TParticle: e-             p: -0.000200 -0.000265 0.000222 Vertex: 5.119076e-02 1.852367e+00 -2.411636e+02   515    -1
 Mother:    gamma  with ID: 515
-Number of daughters: 2
+Number of daughters: 0
 
 Track ID:  517
-TParticle: gamma          p: 0.000169 -0.000409 -0.000256 Vertex: 3.224263e-01 2.217995e+00 -2.411240e+02   516    -1
-Mother:    e+  with ID: 516
-Number of daughters: 1
+TParticle: e-             p: -0.000027 0.001177 0.000464 Vertex: 2.282530e-01 2.240571e+00 -2.411436e+02   515    -1
+Mother:    gamma  with ID: 515
+Number of daughters: 0
 
 Track ID:  518
-TParticle: e-             p: 0.000280 -0.000820 -0.000010 Vertex: 4.773280e-01 1.842907e+00 -2.413595e+02   517    -1
-Mother:    gamma  with ID: 517
+TParticle: gamma          p: 0.002983 0.003256 0.011640 Vertex: 1.782274e-01 2.076824e+00 -2.417049e+02   442    -1
+Mother:    e-  with ID: 442
 Number of daughters: 0
 
 Track ID:  519
-TParticle: gamma          p: -0.000169 0.000409 0.000256 Vertex: 3.224263e-01 2.217995e+00 -2.411240e+02   516    -1
-Mother:    e+  with ID: 516
-Number of daughters: 0
-
-Track ID:  520
-TParticle: e-             p: 0.000592 -0.000046 0.000942 Vertex: 3.224919e-01 2.216552e+00 -2.411271e+02   515    -1
-Mother:    gamma  with ID: 515
-Number of daughters: 0
-
-Track ID:  521
-TParticle: gamma          p: 0.000554 0.000578 0.002200 Vertex: 1.659293e-01 2.063156e+00 -2.417563e+02   438    -1
-Mother:    e-  with ID: 438
+TParticle: gamma          p: 0.000534 0.000523 0.002146 Vertex: 1.698447e-01 2.067135e+00 -2.417403e+02   442    -1
+Mother:    e-  with ID: 442
 Number of daughters: 2
 
-Track ID:  522
-TParticle: e-             p: 0.001586 0.000023 0.001107 Vertex: 1.245124e+00 2.252101e+00 -2.400694e+02   521    -1
-Mother:    gamma  with ID: 521
+Track ID:  520
+TParticle: e+             p: -0.000018 0.000376 0.000833 Vertex: 3.224919e-01 2.216552e+00 -2.411271e+02   519    -1
+Mother:    gamma  with ID: 519
+Number of daughters: 2
+
+Track ID:  521
+TParticle: gamma          p: 0.000169 -0.000409 -0.000256 Vertex: 3.224263e-01 2.217995e+00 -2.411240e+02   520    -1
+Mother:    e+  with ID: 520
 Number of daughters: 1
 
+Track ID:  522
+TParticle: e-             p: 0.000280 -0.000820 -0.000010 Vertex: 4.773280e-01 1.842907e+00 -2.413595e+02   521    -1
+Mother:    gamma  with ID: 521
+Number of daughters: 0
+
 Track ID:  523
-TParticle: gamma          p: -0.000787 -0.000208 -0.000069 Vertex: 1.253100e+00 2.252132e+00 -2.400639e+02   522    -1
-Mother:    e-  with ID: 522
-Number of daughters: 5
+TParticle: gamma          p: -0.000169 0.000409 0.000256 Vertex: 3.224263e-01 2.217995e+00 -2.411240e+02   520    -1
+Mother:    e+  with ID: 520
+Number of daughters: 0
 
 Track ID:  524
-TParticle: e-             p: -0.000131 -0.000076 -0.000143 Vertex: -9.984977e-01 1.099423e+00 -2.406892e+02   523    -1
-Mother:    gamma  with ID: 523
+TParticle: e-             p: 0.000592 -0.000046 0.000942 Vertex: 3.224919e-01 2.216552e+00 -2.411271e+02   519    -1
+Mother:    gamma  with ID: 519
 Number of daughters: 0
 
 Track ID:  525
-TParticle: e-             p: -0.000150 0.000150 0.000009 Vertex: -1.015255e+00 1.136822e+00 -2.406343e+02   523    -1
-Mother:    gamma  with ID: 523
-Number of daughters: 0
+TParticle: gamma          p: 0.000554 0.000578 0.002200 Vertex: 1.659293e-01 2.063156e+00 -2.417563e+02   442    -1
+Mother:    e-  with ID: 442
+Number of daughters: 2
 
 Track ID:  526
-TParticle: e-             p: 0.000301 -0.000264 -0.000085 Vertex: -9.802428e-01 1.113225e+00 -2.406066e+02   523    -1
-Mother:    gamma  with ID: 523
-Number of daughters: 0
+TParticle: e-             p: 0.001586 0.000023 0.001107 Vertex: 1.245124e+00 2.252101e+00 -2.400694e+02   525    -1
+Mother:    gamma  with ID: 525
+Number of daughters: 1
 
 Track ID:  527
-TParticle: e-             p: -0.000664 -0.000249 -0.000023 Vertex: -1.124249e+00 1.258271e+00 -2.404649e+02   523    -1
-Mother:    gamma  with ID: 523
-Number of daughters: 0
+TParticle: gamma          p: -0.000787 -0.000208 -0.000069 Vertex: 1.253100e+00 2.252132e+00 -2.400639e+02   526    -1
+Mother:    e-  with ID: 526
+Number of daughters: 5
 
 Track ID:  528
-TParticle: e-             p: -0.000305 0.000225 0.000133 Vertex: -5.456007e-01 1.777562e+00 -2.402223e+02   523    -1
-Mother:    gamma  with ID: 523
+TParticle: e-             p: -0.000131 -0.000076 -0.000143 Vertex: -9.984977e-01 1.099423e+00 -2.406892e+02   527    -1
+Mother:    gamma  with ID: 527
 Number of daughters: 0
 
 Track ID:  529
-TParticle: e-             p: -0.000421 0.000510 0.000961 Vertex: 2.831942e-01 2.185424e+00 -2.412910e+02   521    -1
-Mother:    gamma  with ID: 521
+TParticle: e-             p: -0.000150 0.000150 0.000009 Vertex: -1.015255e+00 1.136822e+00 -2.406343e+02   527    -1
+Mother:    gamma  with ID: 527
 Number of daughters: 0
 
 Track ID:  530
+TParticle: e-             p: 0.000301 -0.000264 -0.000085 Vertex: -9.802428e-01 1.113225e+00 -2.406066e+02   527    -1
+Mother:    gamma  with ID: 527
+Number of daughters: 0
+
+Track ID:  531
+TParticle: e-             p: -0.000664 -0.000249 -0.000023 Vertex: -1.124249e+00 1.258271e+00 -2.404649e+02   527    -1
+Mother:    gamma  with ID: 527
+Number of daughters: 0
+
+Track ID:  532
+TParticle: e-             p: -0.000305 0.000225 0.000133 Vertex: -5.456007e-01 1.777562e+00 -2.402223e+02   527    -1
+Mother:    gamma  with ID: 527
+Number of daughters: 0
+
+Track ID:  533
+TParticle: e-             p: -0.000421 0.000510 0.000961 Vertex: 2.831942e-01 2.185424e+00 -2.412910e+02   525    -1
+Mother:    gamma  with ID: 525
+Number of daughters: 0
+
+Track ID:  534
 TParticle: neutron        p: 0.353500 -0.315689 1.995090 Vertex: -8.972550e-04 1.841390e+00 -2.425583e+02     0    -1
 Mother:    proton  with ID: 0
 Number of daughters: 0
 
-Time of this run:   User=0.020000s Real=0.019177s Sys=0.000000s
+Time of this run:   User=0.020000s Real=0.026175s Sys=0.000000s
 Number of events processed: 5

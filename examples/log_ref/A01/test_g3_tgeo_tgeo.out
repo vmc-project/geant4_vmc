@@ -1,13 +1,3 @@
-   ------------------------------------------------------------------
-  | Welcome to ROOT 6.30/00                        https://root.cern |
-  | (c) 1995-2023, The ROOT Team; conception: R. Brun, F. Rademakers |
-  | Built for macosxarm64 on Dec 08 2023, 10:25:56                   |
-  | From tags/v6-30-00@                                              |
-  | With Apple clang version 14.0.0 (clang-1400.0.29.102)            |
-  | Try '.help'/'.?', '.demo', '.license', '.credits', '.quit'/'.q'  |
-   ------------------------------------------------------------------
-
-
 Processing load_g3.C...
 Loading VMC library ...
 Loading Geant3 libraries ... finished
@@ -15,16 +5,17 @@ Processing test_A01_1.C("g3tgeoConfig.C",kFALSE)...
 
 =============================================================
  Virtual Monte Carlo Library
- Version 2.0 ( 10 February 2022 )
+ Version 2.3 ( 22 December 2026 )
 =============================================================
 
 =============================================================
  Geant3 Virtual Monte Carlo 
- Version 4.2 ( 9 February 2023 )
+ Version 4.5 ( 6 January 2026 )
  WWW : https://vmc-project.github.io/
 =============================================================
 
 Geant3 has been created.
+TMCRootManager::OpenFile: ExampleA01.root
 Info in <TGeoManager::Import>: Reading geometry from file: A01geometry.root
 Info in <TGeoManager::CloseGeometry>: Geometry loaded from file...
 Info in <TGeoManager::SetTopVolume>: Top volume is worldLogical. Master volume is worldLogical
@@ -33,47 +24,46 @@ Info in <TGeoManager::CloseGeometry>: Voxelization retrieved from file
 Info in <TGeoManager::CountLevels>: max level = 6, max placements = 32
 Info in <TGeoManager::CloseGeometry>: 996 nodes/ 23 volume UID's in A01 Root geometry
 Info in <TGeoManager::CloseGeometry>: ----------------modeler ready----------------
-Info in <TCanvas::MakeDefCanvas>:  created default TCanvas with name c1
 
 >>> Event 1 >>> Simulation truth : e+ (-6.91145, 0, 989.976) MeV
 Hodoscope1 has 2 hits.
-Hodoscope2 has 11 hits.
-Chamber1 has 551 hits.
-Chamber2 has 475 hits.
-EmCalorimeter has 37 hits. Total Edep is 85798.2 (MeV)
-HadCalorimeter has 5 hits. Total Edep is 9.95415 (MeV)
+Hodoscope2 has 8 hits.
+Chamber1 has 538 hits.
+Chamber2 has 498 hits.
+EmCalorimeter has 40 hits. Total Edep is 89447.9 (MeV)
+HadCalorimeter has 6 hits. Total Edep is 11.3601 (MeV)
 
 >>> Event 2 >>> Simulation truth : mu+ (-6.91145, 0, 989.976) MeV
-Hodoscope1 has 2 hits.
-Hodoscope2 has 3 hits.
-Chamber1 has 525 hits.
-Chamber2 has 508 hits.
-EmCalorimeter has 10 hits. Total Edep is 19097.8 (MeV)
-HadCalorimeter has 6 hits. Total Edep is 2454.34 (MeV)
+Hodoscope1 has 3 hits.
+Hodoscope2 has 6 hits.
+Chamber1 has 519 hits.
+Chamber2 has 513 hits.
+EmCalorimeter has 16 hits. Total Edep is 19009.7 (MeV)
+HadCalorimeter has 6 hits. Total Edep is 2496.99 (MeV)
 
 >>> Event 3 >>> Simulation truth : pi+ (-6.91145, 0, 989.976) MeV
 Hodoscope1 has 2 hits.
-Hodoscope2 has 7 hits.
-Chamber1 has 518 hits.
-Chamber2 has 484 hits.
-EmCalorimeter has 43 hits. Total Edep is 27297.1 (MeV)
-HadCalorimeter has 9 hits. Total Edep is 946.154 (MeV)
+Hodoscope2 has 5 hits.
+Chamber1 has 546 hits.
+Chamber2 has 503 hits.
+EmCalorimeter has 42 hits. Total Edep is 24281.5 (MeV)
+HadCalorimeter has 9 hits. Total Edep is 967.263 (MeV)
 
 >>> Event 4 >>> Simulation truth : K+ (-6.91145, 0, 989.976) MeV
 Hodoscope1 has 6 hits.
-Hodoscope2 has 4 hits.
-Chamber1 has 439 hits.
-Chamber2 has 139 hits.
-EmCalorimeter has 24 hits. Total Edep is 4947.09 (MeV)
-HadCalorimeter has 8 hits. Total Edep is 268.293 (MeV)
+Hodoscope2 has 7 hits.
+Chamber1 has 431 hits.
+Chamber2 has 180 hits.
+EmCalorimeter has 36 hits. Total Edep is 7640.15 (MeV)
+HadCalorimeter has 8 hits. Total Edep is 254.105 (MeV)
 
- MZSTOR.  ZEBRA table base TAB(0) in /MZCC/ at adr   253407095     F1AAF77 HEX
+ MZSTOR.  ZEBRA table base TAB(0) in /MZCC/ at adr   171919131     A3F471B HEX
 
  MZSTOR.  Initialize Store  0  in /GCBANK/
-          with Store/Table at absolute adrs   248081985   253407095
-                                        HEX     EC96E41     F1AAF77
-                                        HEX    FFAEBD12           0
-                              relative adrs    -5325550           0
+          with Store/Table at absolute adrs   166552173   171919131
+                                        HEX     9ED626D     A3F471B
+                                        HEX    FFAE1982           0
+                              relative adrs    -5367422           0
           with     1 Str. in     2 Links in   5300 Low words in 4999970 words.
           This store has a fence of   16 words.
 
@@ -147,12 +137,12 @@ HadCalorimeter has 8 hits. Total Edep is 268.293 (MeV)
 
 >>> Event 5 >>> Simulation truth : proton (-6.91145, 0, 989.976) MeV
 Hodoscope1 has 2 hits.
-Hodoscope2 has 3 hits.
-Chamber1 has 534 hits.
-Chamber2 has 510 hits.
-EmCalorimeter has 26 hits. Total Edep is 27509.2 (MeV)
-HadCalorimeter has 3 hits. Total Edep is 10.3028 (MeV)
-Real time 0:00:00, CP time 0.810
+Hodoscope2 has 2 hits.
+Chamber1 has 531 hits.
+Chamber2 has 514 hits.
+EmCalorimeter has 28 hits. Total Edep is 26091.3 (MeV)
+HadCalorimeter has 5 hits. Total Edep is 43.2185 (MeV)
+Real time 0:00:01, CP time 1.000
  GTREVE_ROOT : Transporting primary track No         30
  GTREVE_ROOT : Transporting primary track No         20
  GTREVE_ROOT : Transporting primary track No         10

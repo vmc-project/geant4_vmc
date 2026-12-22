@@ -1,13 +1,3 @@
-   ------------------------------------------------------------------
-  | Welcome to ROOT 6.30/00                        https://root.cern |
-  | (c) 1995-2023, The ROOT Team; conception: R. Brun, F. Rademakers |
-  | Built for macosxarm64 on Dec 08 2023, 10:25:56                   |
-  | From tags/v6-30-00@                                              |
-  | With Apple clang version 14.0.0 (clang-1400.0.29.102)            |
-  | Try '.help'/'.?', '.demo', '.license', '.credits', '.quit'/'.q'  |
-   ------------------------------------------------------------------
-
-
 Processing load_g3.C...
 Loading VMC library ...
 Loading Geant3 libraries ... finished
@@ -15,16 +5,17 @@ Processing test_Gflash.C("g3tgeoConfig.C")...
 
 =============================================================
  Virtual Monte Carlo Library
- Version 2.0 ( 10 February 2022 )
+ Version 2.3 ( 22 December 2026 )
 =============================================================
 
 =============================================================
  Geant3 Virtual Monte Carlo 
- Version 4.2 ( 9 February 2023 )
+ Version 4.5 ( 6 January 2026 )
  WWW : https://vmc-project.github.io/
 =============================================================
 
 Geant3 has been created.
+TMCRootManager::OpenFile: ExampleGflash.root
 Info in <TGeoManager::TGeoManager>: Geometry Gflash_geometry, Gflash VMC example geometry created
 Info in <TGeoManager::SetTopVolume>: Top volume is ExpHall_log. Master volume is ExpHall_log
 Info in <TGeoNavigator::BuildCache>: --- Maximum geometry depth set to 100
@@ -42,13 +33,13 @@ The have width of 3 cm and a lenght of 24 cm. The Material is PbWO4
 
 ******************************************
 Elapsed Time: 
-Real time 0:00:00, CP time 0.100
+Real time 0:00:00, CP time 0.110
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 1  -----
-  79787 hits are stored in HitsCollection 
-   e1  12.4282   e3x3  47.9325   e5x5  48.5933 GeV
- Total energy deposited in the calorimeter: 49.7573 (GeV)
+  80086 hits are stored in HitsCollection 
+   e1  12.4037   e3x3  47.6359   e5x5  48.3318 GeV
+ Total energy deposited in the calorimeter: 49.5389 (GeV)
  Start generating event Nr 2
 
 ******************************************
@@ -57,42 +48,42 @@ Real time 0:00:00, CP time 0.100
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 2  -----
-  74948 hits are stored in HitsCollection 
-   e1  12.5532   e3x3  44.8161   e5x5  45.3997 GeV
- Total energy deposited in the calorimeter: 46.3606 (GeV)
+  81388 hits are stored in HitsCollection 
+   e1  13.5656   e3x3  47.7692   e5x5  48.434 GeV
+ Total energy deposited in the calorimeter: 49.7195 (GeV)
  Start generating event Nr 3
 
 ******************************************
 Elapsed Time: 
-Real time 0:00:00, CP time 0.090
+Real time 0:00:00, CP time 0.100
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 3  -----
-  79731 hits are stored in HitsCollection 
-   e1  12.3145   e3x3  47.8095   e5x5  48.4926 GeV
- Total energy deposited in the calorimeter: 49.7975 (GeV)
+  80790 hits are stored in HitsCollection 
+   e1  13.6493   e3x3  47.7989   e5x5  48.4912 GeV
+ Total energy deposited in the calorimeter: 49.6718 (GeV)
  Start generating event Nr 4
 
 ******************************************
 Elapsed Time: 
-Real time 0:00:00, CP time 0.090
+Real time 0:00:00, CP time 0.100
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 4  -----
-  79922 hits are stored in HitsCollection 
-   e1  12.93   e3x3  47.8803   e5x5  48.4331 GeV
- Total energy deposited in the calorimeter: 49.686 (GeV)
+  80709 hits are stored in HitsCollection 
+   e1  13.1263   e3x3  47.891   e5x5  48.4865 GeV
+ Total energy deposited in the calorimeter: 49.749 (GeV)
  Start generating event Nr 5
 
 ******************************************
 Elapsed Time: 
-Real time 0:00:00, CP time 0.090
+Real time 0:00:00, CP time 0.100
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 5  -----
-  82079 hits are stored in HitsCollection 
-   e1  12.2314   e3x3  47.9296   e5x5  48.5569 GeV
- Total energy deposited in the calorimeter: 49.7444 (GeV)
+  80449 hits are stored in HitsCollection 
+   e1  12.8617   e3x3  47.8991   e5x5  48.5344 GeV
+ Total energy deposited in the calorimeter: 49.7804 (GeV)
  Start generating event Nr 6
 
 ******************************************
@@ -101,42 +92,42 @@ Real time 0:00:00, CP time 0.090
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 6  -----
-  80020 hits are stored in HitsCollection 
-   e1  12.2899   e3x3  47.7499   e5x5  48.3838 GeV
- Total energy deposited in the calorimeter: 49.5999 (GeV)
+  80898 hits are stored in HitsCollection 
+   e1  12.448   e3x3  47.7374   e5x5  48.4417 GeV
+ Total energy deposited in the calorimeter: 49.5656 (GeV)
  Start generating event Nr 7
 
 ******************************************
 Elapsed Time: 
-Real time 0:00:00, CP time 0.090
+Real time 0:00:00, CP time 0.100
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 7  -----
-  81183 hits are stored in HitsCollection 
-   e1  13.4174   e3x3  47.9136   e5x5  48.4752 GeV
- Total energy deposited in the calorimeter: 49.7495 (GeV)
+  81370 hits are stored in HitsCollection 
+   e1  12.8613   e3x3  47.8026   e5x5  48.5645 GeV
+ Total energy deposited in the calorimeter: 49.7939 (GeV)
  Start generating event Nr 8
 
 ******************************************
 Elapsed Time: 
-Real time 0:00:00, CP time 0.090
+Real time 0:00:00, CP time 0.100
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 8  -----
-  81221 hits are stored in HitsCollection 
-   e1  12.0792   e3x3  47.8967   e5x5  48.4879 GeV
- Total energy deposited in the calorimeter: 49.7423 (GeV)
+  81746 hits are stored in HitsCollection 
+   e1  13.0101   e3x3  47.7145   e5x5  48.3545 GeV
+ Total energy deposited in the calorimeter: 49.7558 (GeV)
  Start generating event Nr 9
 
 ******************************************
 Elapsed Time: 
-Real time 0:00:00, CP time 0.090
+Real time 0:00:00, CP time 0.110
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 9  -----
-  80958 hits are stored in HitsCollection 
-   e1  12.687   e3x3  47.9339   e5x5  48.5119 GeV
- Total energy deposited in the calorimeter: 49.7834 (GeV)
+  81733 hits are stored in HitsCollection 
+   e1  12.9871   e3x3  47.9914   e5x5  48.6187 GeV
+ Total energy deposited in the calorimeter: 49.8433 (GeV)
  Start generating event Nr 10
 
 ******************************************
@@ -145,17 +136,17 @@ Real time 0:00:00, CP time 0.100
 
 ******************************************
  ------ ExGflashEventAction::End of event nr. 10  -----
-  81668 hits are stored in HitsCollection 
-   e1  12.2447   e3x3  47.9616   e5x5  48.5999 GeV
- Total energy deposited in the calorimeter: 49.7337 (GeV)
+  80502 hits are stored in HitsCollection 
+   e1  12.6883   e3x3  47.7538   e5x5  48.52 GeV
+ Total energy deposited in the calorimeter: 49.751 (GeV)
 
- MZSTOR.  ZEBRA table base TAB(0) in /MZCC/ at adr   213118839     CB3EF77 HEX
+ MZSTOR.  ZEBRA table base TAB(0) in /MZCC/ at adr   188548891     B3D071B HEX
 
  MZSTOR.  Initialize Store  0  in /GCBANK/
-          with Store/Table at absolute adrs   207793729   213118839
-                                        HEX     C62AE41     CB3EF77
-                                        HEX    FFAEBD12           0
-                              relative adrs    -5325550           0
+          with Store/Table at absolute adrs   183181933   188548891
+                                        HEX     AEB226D     B3D071B
+                                        HEX    FFAE1982           0
+                              relative adrs    -5367422           0
           with     1 Str. in     2 Links in   5300 Low words in 4999970 words.
           This store has a fence of   16 words.
 

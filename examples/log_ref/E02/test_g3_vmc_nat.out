@@ -1,13 +1,3 @@
-   ------------------------------------------------------------------
-  | Welcome to ROOT 6.30/00                        https://root.cern |
-  | (c) 1995-2023, The ROOT Team; conception: R. Brun, F. Rademakers |
-  | Built for macosxarm64 on Dec 08 2023, 10:25:56                   |
-  | From tags/v6-30-00@                                              |
-  | With Apple clang version 14.0.0 (clang-1400.0.29.102)            |
-  | Try '.help'/'.?', '.demo', '.license', '.credits', '.quit'/'.q'  |
-   ------------------------------------------------------------------
-
-
 Processing load_g3.C...
 Loading VMC library ...
 Loading Geant3 libraries ... finished
@@ -15,16 +5,17 @@ Processing test_E02.C("g3Config.C",kTRUE)...
 
 =============================================================
  Virtual Monte Carlo Library
- Version 2.0 ( 10 February 2022 )
+ Version 2.3 ( 22 December 2026 )
 =============================================================
 
 =============================================================
  Geant3 Virtual Monte Carlo 
- Version 4.2 ( 9 February 2023 )
+ Version 4.5 ( 6 January 2026 )
  WWW : https://vmc-project.github.io/
 =============================================================
 
 Geant3 has been created.
+TMCRootManager::OpenFile: Example02.root
 Geometry will be defined via VMC
 Target is 5 cm of lead 
 There are 5 chambers in the tracker region. The chambers are 2 mm of Xenon gas
@@ -111,7 +102,7 @@ Number of daughters: 0
   trackID: 0  chamberNb: 0  energy deposit (keV): 0.375163  position (cm): (1.53191, 15.7368, -140)
   trackID: 0  chamberNb: 1  energy deposit (keV): 81.3612  position (cm): (2.79488, 38.9532, -60.1131)
   trackID: 0  chamberNb: 1  energy deposit (keV): 0.735222  position (cm): (2.79667, 38.9946, -59.9998)
-  trackID: 0  chamberNb: 2  energy deposit (keV): 99.0028  position (cm): (4.0981, 74.5612, 19.8235)
+  trackID: 0  chamberNb: 2  energy deposit (keV): 99.0028  position (cm): (4.09809, 74.5612, 19.8235)
   trackID: 0  chamberNb: 2  energy deposit (keV): 0.40622  position (cm): (4.1011, 74.6551, 20.0003)
   trackID: 0  chamberNb: 3  energy deposit (keV): 310.747  position (cm): (5.51601, 125.089, 99.7305)
   trackID: 0  chamberNb: 3  energy deposit (keV): 1.0527  position (cm): (5.52102, 125.289, 100)
@@ -126,13 +117,13 @@ Primary
 Number of daughters: 0
 
 
- MZSTOR.  ZEBRA table base TAB(0) in /MZCC/ at adr   112385911     6B2DF77 HEX
+ MZSTOR.  ZEBRA table base TAB(0) in /MZCC/ at adr   188081947     B35E71B HEX
 
  MZSTOR.  Initialize Store  0  in /GCBANK/
-          with Store/Table at absolute adrs   107060801   112385911
-                                        HEX     6619E41     6B2DF77
-                                        HEX    FFAEBD12           0
-                              relative adrs    -5325550           0
+          with Store/Table at absolute adrs   182714989   188081947
+                                        HEX     AE4026D     B35E71B
+                                        HEX    FFAE1982           0
+                              relative adrs    -5367422           0
           with     1 Str. in     2 Links in   5300 Low words in 4999970 words.
           This store has a fence of   16 words.
 
