@@ -1,0 +1,35 @@
+<map id="examples/TR/src/MCApplication.cxx" name="examples/TR/src/MCApplication.cxx">
+<area shape="rect" id="Node000001" title="Implementation of the MCApplication class." alt="" coords="1106,5,1335,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,121,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1105,24,683,40,412,57,136,81,136,76,412,51,682,35,1105,19"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="145,79,298,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1105,27,756,47,314,81,314,76,755,41,1105,22"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="322,79,436,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1106,28,813,47,634,62,451,81,451,76,633,57,812,41,1105,22"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="460,79,592,105"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1106,32,880,52,607,81,607,76,879,47,1105,26"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="616,79,750,105"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1124,34,766,81,765,76,1124,29"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="775,79,911,105"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1156,34,922,78,921,73,1155,29"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="936,79,1049,105"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1182,34,1047,76,1045,71,1181,29"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1072,79,1235,105"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1211,33,1177,69,1173,66,1207,29"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1259,79,1315,105"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1233,29,1267,66,1263,69,1229,33"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1339,79,1438,105"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1250,29,1347,70,1345,75,1248,34"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="1461,79,1558,105"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1270,29,1446,72,1445,77,1269,34"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="1583,79,1666,105"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1298,29,1568,76,1567,81,1297,34"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="1690,79,1766,105"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1336,29,1493,48,1675,76,1674,81,1492,53,1335,34"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1791,79,1924,105"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1336,28,1776,76,1775,81,1335,33"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="1948,79,2044,105"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="1336,23,1604,41,1767,56,1933,76,1933,81,1767,62,1604,47,1335,28"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="2069,79,2140,105"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="1336,19,1478,24,1655,34,1853,51,2054,76,2053,82,1852,56,1655,40,1478,30,1336,24"/>
+</map>

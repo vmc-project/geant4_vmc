@@ -1,0 +1,27 @@
+<map id="examples/A01/src/A01HodoscopeSD.cxx" name="examples/A01/src/A01HodoscopeSD.cxx">
+<area shape="rect" id="Node000001" title="Implementation of the A01HodoscopeSD class." alt="" coords="339,5,557,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,126,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="353,49,140,93,139,88,352,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="149,94,286,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="391,49,268,91,267,86,390,44"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="310,94,376,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="424,49,373,86,370,82,421,44"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="400,94,496,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="451,46,451,78,446,78,446,46"/>
+<area shape="rect" id="Node000006" href="$A01HodoscopeHit_8h.html" title="Definition of the A01HodoscopeHit class." alt="" coords="521,94,658,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="485,44,556,84,553,88,482,49"/>
+<area shape="rect" id="Node000010" href="$A01HodoscopeSD_8h.html" title="Definition of the A01HodoscopeSD class." alt="" coords="682,94,820,120"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="524,44,690,87,688,92,523,49"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="844,94,916,120"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="558,42,830,91,829,96,557,47"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="363,168,461,193"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="560,123,457,164,455,159,558,118"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="486,168,563,193"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="581,122,547,158,543,154,577,118"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="587,168,672,193"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="598,119,618,153,613,155,594,121"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="696,168,806,193"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="754,120,754,152,748,152,748,120"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="830,168,912,193"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="773,118,839,157,836,162,770,123"/>
+</map>

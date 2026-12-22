@@ -1,0 +1,28 @@
+<map id="examples/E03/E03b/include/Ex03bMCApplication.h" name="examples/E03/E03b/include/Ex03bMCApplication.h">
+<area shape="rect" id="Node000001" title="Definition of the Ex03bMCApplication class." alt="" coords="379,5,560,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,166,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="380,48,160,93,159,88,378,43"/>
+<area shape="rect" id="Node000003" href="$E03b_2include_2Ex03DetectorConstruction_8h.html" title="Definition of the Ex03DetectorConstruction class." alt="" coords="190,94,371,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="423,49,324,90,322,85,421,44"/>
+<area shape="rect" id="Node000007" href="$Ex03bCalorimeterSD_8h.html" title="Definition of the Ex03bCalorimeterSD class." alt="" coords="394,94,545,120"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="472,46,472,78,467,78,467,46"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="568,94,731,120"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="516,44,609,85,607,90,513,49"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="754,94,862,120"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="555,44,741,87,740,92,553,49"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="160,168,206,193"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="265,122,213,161,210,156,262,118"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="246,241,323,267"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="279,121,273,154,272,193,279,225,273,227,267,194,268,153,274,120"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="281,168,354,193"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="289,119,307,153,302,155,284,121"/>
+<area shape="rect" id="Node000008" href="$E03b_2include_2Ex03CalorHit_8h.html" title="Definition of the Ex03CalorHit class." alt="" coords="378,168,484,193"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="465,121,447,155,442,153,461,119"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="508,168,618,193"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="487,118,537,156,534,160,484,122"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="642,168,841,193"/>
+<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="516,118,681,161,680,166,515,123"/>
+<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="407,196,324,236,322,232,405,191"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="389,241,473,267"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="434,194,434,226,428,226,428,194"/>
+</map>

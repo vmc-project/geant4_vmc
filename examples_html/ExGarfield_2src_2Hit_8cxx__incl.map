@@ -1,0 +1,9 @@
+<map id="examples/ExGarfield/src/Hit.cxx" name="examples/ExGarfield/src/Hit.cxx">
+<area shape="rect" id="Node000001" title="Implementation of the ExGarfield::Hit class." alt="" coords="42,5,180,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,54,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,48,55,85,51,81,89,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="78,94,144,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="114,46,114,78,108,78,108,46"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="168,94,240,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="136,44,180,82,176,86,132,48"/>
+</map>
