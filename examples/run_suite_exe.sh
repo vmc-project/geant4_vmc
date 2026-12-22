@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 #------------------------------------------------
 # The Virtual Monte Carlo examples
 # Copyright (C) 2014 Ivana Hrivnacova
@@ -25,6 +25,8 @@ export ROOT_WEBDISPLAY=off
 
 CURDIR=`pwd`
 OUTDIR=$CURDIR/logs/run_exe
+PASSED="0"
+FAILED="0"
 
 # Set 1 to 0 if you want to skip given MC or Garfield test
 TESTG3="1"
@@ -52,6 +54,7 @@ function run_mc_exe()
 {
   echo "... Running ${1}vmc_example$EXAMPLE"
   $RUN_ENV ${1}vmc_example$EXAMPLE >& $OUT/${1}vmc_example$EXAMPLE.out
+  evaluate_run "$?"
 }
 
 # Function arguments:
@@ -60,6 +63,18 @@ function run_mc_exe_option()
 {
   echo "... Running ${1}vmc_example$EXAMPLE${2}"
   $RUN_ENV ${1}vmc_example$EXAMPLE${2} >& $OUT/${1}vmc_example$EXAMPLE${2}.out
+  evaluate_run "$?"
+}
+
+function evaluate_run()
+{
+  if [ "$1" -eq "0" ]; then
+    PASSED=$((PASSED + 1))
+    echo " ... passed"
+  else
+    FAILED=$((FAILED + 1))
+    echo " ... failed (exit status $1)"
+  fi
 }
 
 # Process script arguments
@@ -136,3 +151,6 @@ do
 done
 
 cd $CURDIR
+
+echo "Run summary: $PASSED passed, $FAILED failed."
+exit "$FAILED"

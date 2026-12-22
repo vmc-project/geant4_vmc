@@ -47,7 +47,7 @@ int main(int argc, char** argv)
 #ifdef USE_GEANT4
   // RunConfiguration for Geant4
   TG4RunConfiguration* runConfiguration =
-    new TG4RunConfiguration("geomRootToGeant4");
+    new TG4RunConfiguration("geomRoot");
 
   // TGeant4
   TGeant4* geant4 = new TGeant4(

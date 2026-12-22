@@ -43,7 +43,7 @@ int main(int argc, char** argv)
 #ifdef USE_GEANT4
   // RunConfiguration for Geant4
   VMC::ExGarfield::RunConfiguration* runConfiguration =
-    new VMC::ExGarfield::RunConfiguration("geomRootToGeant4", "FTFP_BERT");
+    new VMC::ExGarfield::RunConfiguration("geomRoot", "FTFP_BERT");
 
   // TGeant4
   TGeant4* geant4 = new TGeant4(

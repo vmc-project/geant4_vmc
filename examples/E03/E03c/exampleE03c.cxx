@@ -48,13 +48,26 @@ int main(int argc, char** argv)
   Ex03cMCApplication* appl = new Ex03cMCApplication(
     "ExampleE03", "The exampleE03 MC application", isMulti, isMulti);
   appl->GetPrimaryGenerator()->SetNofPrimaries(20);
-  appl->SetPrintModulo(1);
+  appl->SetPrintModulo(100);
   appl->SetDebug(debug);
+
+#ifdef USE_GEANT3
+  TGeant3TGeo* geant3 =
+    new TGeant3TGeo("C++ Interface to Geant3 with TGeo geometry");
+  geant3->SetProcess("DRAY", 1);
+  geant3->SetProcess("LOSS", 1);
+  geant3->SetProcess("HADR", 0);
+#endif
 
 #ifdef USE_GEANT4
   // RunConfiguration for Geant4
-  TG4RunConfiguration* runConfiguration =
-    new TG4RunConfiguration("geomRoot", "FTFP_BERT", "", false, false);
+#ifdef USE_MULTI
+  const TString specialPhysics = "specialCuts+specialControls";
+#else
+  const TString specialPhysics = "stepLimiter";
+#endif
+  TG4RunConfiguration* runConfiguration = new TG4RunConfiguration(
+    "geomRoot", "FTFP_BERT", specialPhysics, false, false);
 
   // TGeant4
   TGeant4* geant4 = new TGeant4(
@@ -63,14 +76,6 @@ int main(int argc, char** argv)
   // Customise Geant4 setting
   // (verbose level, global range cut, ..)
   geant4->ProcessGeantMacro("g4config.in");
-#endif
-
-#ifdef USE_GEANT3
-  TGeant3TGeo* geant3 =
-    new TGeant3TGeo("C++ Interface to Geant3 with TGeo geometry");
-  geant3->SetProcess("DRAY", 1);
-  geant3->SetProcess("LOSS", 1);
-  geant3->SetProcess("HADR", 0);
 #endif
 
   // Run example
@@ -87,7 +92,7 @@ int main(int argc, char** argv)
 #endif
 #endif
 
-  appl->RunMC(5);
+  appl->RunMC(1000);
 
   delete appl;
 }

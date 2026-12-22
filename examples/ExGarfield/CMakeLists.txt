@@ -32,6 +32,7 @@ set(test_name test${PROJECT_NAME})
 # CMake Module Path
 #
 set(CMAKE_MODULE_PATH
+    ${PROJECT_SOURCE_DIR}/../../cmake
     ${Geant4VMC_DIR}/Modules
     ${Geant3_DIR}/Modules
     ${CMAKE_MODULE_PATH})

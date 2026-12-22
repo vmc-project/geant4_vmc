@@ -41,12 +41,12 @@ int main(int argc, char** argv)
   Ex03MCApplication* appl =
     new Ex03MCApplication("ExampleE03", "The exampleE03 MC application");
   appl->GetPrimaryGenerator()->SetNofPrimaries(20);
-  appl->SetPrintModulo(1);
+  appl->SetPrintModulo(100);
 
 #ifdef USE_GEANT4
   // RunConfiguration for Geant4
   TG4RunConfiguration* runConfiguration =
-    new TG4RunConfiguration("geomRootToGeant4", "FTFP_BERT");
+    new TG4RunConfiguration("geomRoot", "FTFP_BERT");
 
   // TGeant4
   TGeant4* geant4 = new TGeant4(
@@ -72,7 +72,7 @@ int main(int argc, char** argv)
   geant4->ProcessGeantMacro("g4vis.in");
 #endif
 
-  appl->RunMC(5);
+  appl->RunMC(1000);
 
   delete appl;
 }
