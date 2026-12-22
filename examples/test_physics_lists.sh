@@ -29,21 +29,22 @@ fi
 
 # Define path to optional data files
 #
-# 11.2
+# Geant4 11.4 and later require GNDS 2.0 LEND data.
 # Get LEND data:
-# wget ftp://gdo-nuclear.ucllnl.org/LEND_GND1.3/LEND_GND1.3_ENDF.BVII.1.tar.gz
+# https://cern.ch/geant4-data/datasets/LEND_GNDS2.0_ENDF.BVII.1.tar.gz
 DATAPATH=/Users/ivana/work/packages/geant4/data
-export G4LENDDATA=$DATAPATH/LEND_GND1.3_ENDF.BVII.1
+export G4LENDDATA=$DATAPATH/LEND_GNDS2.0_ENDF.BVII.1
 export G4PARTICLEHPDATA=$DATAPATH/G4TENDL1.4
 
 # Remove previous log directory
 rm -fr $OUTDIR
 
-# Lists in 11.3
+# Lists in 11.5 (G4PhysListFactory::AvailablePhysLists)
 #
-for PHYSICS_LIST in FTFP_BERT FTFP_BERT_TRV FTFP_BERT_ATL FTFP_BERT_HP FTFQGSP_BERT FTFP_INCLXX FTFP_INCLXX_HP FTF_BIC LBE QBBC QGSP_BERT QGSP_BERT_HP QGSP_BIC QGSP_BIC_HP QGSP_BIC_AllHP QGSP_FTFP_BERT QGSP_INCLXX QGSP_INCLXX_HP QGS_BIC Shielding ShieldingLEND ShieldingLIQMD ShieldingM NuBeam Shielding_HP ShieldingLIQMD_HP ShieldingM_HP FTFP_BERT_HPT FTFP_INCLXX_HPT QGSP_BERT_HPT QGSP_BIC_HPT QGSP_BIC_AllHPT QGSP_INCLXX_HPT Shielding_HPT ShieldingLIQMD_HPT ShieldingM_HPT
+for PHYSICS_LIST in FTFP_BERT FTFP_BERT_TRV FTFP_BERT_ATL FTFP_BERT_HP FTFQGSP_BERT FTFP_INCLXX FTFP_INCLXX_HP FTF_BIC LBE QBBC QGSP_BERT QGSP_BERT_HP QGSP_BERT_HP_VI QGSP_BIC QGSP_BIC_HP QGSP_BIC_AllHP QGSP_FTFP_BERT QGSP_INCLXX QGSP_INCLXX_HP QGS_BIC Shielding ShieldingLEND ShieldingLIQMD ShieldingM NuBeam Shielding_HP ShieldingLIQMD_HP ShieldingM_HP FTFP_BERT_HPT FTFP_INCLXX_HPT QGSP_BERT_HPT QGSP_BIC_HPT QGSP_BIC_AllHPT QGSP_INCLXX_HPT Shielding_HPT ShieldingLIQMD_HPT ShieldingM_HPT
 do
-  for EM in _EMV _EMX _EMY _EMZ _LIV _PEN __GS __SS _EM0 _WVI __LE
+  # "_" selects the default EM physics without appending a suffix.
+  for EM in _ _EMV _EMX _EMY _EMZ _LIV _PEN __GS __SS _EM0 _WVI __LE
   do
 
     if [ ! -d $OUTDIR ]; then
@@ -52,7 +53,7 @@ do
 
     cd $CURDIR/E03
     G4PHYSICS_LIST=$PHYSICS_LIST
-    if [ ! $EM = "_" ]; then
+    if [ "$EM" != "_" ]; then
       G4PHYSICS_LIST="$G4PHYSICS_LIST""$EM"
     fi
     export G4PHYSICS_LIST=$G4PHYSICS_LIST
